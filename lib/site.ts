@@ -1,6 +1,6 @@
 export const site = {
   name: 'AbhiSource',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://abhisource-website.vercel.app',
   email: 'abhisource.india@gmail.com',
   phone: '+91 9173723986',
   wa: '919173723986',
