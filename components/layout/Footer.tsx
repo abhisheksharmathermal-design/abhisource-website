@@ -44,7 +44,7 @@ export function Footer() {
         <div className="line mb-6" />
         <div className="flex flex-wrap justify-between gap-4 text-xs text-slate-500">
           <span>© {new Date().getFullYear()} AbhiSource. Independent B2B sourcing coordination.</span>
-          <span>Product visuals are illustrative and realistic reference imagery. Final specifications and documentation remain subject to manufacturer confirmation.</span>
+          <div className="flex flex-wrap items-center gap-4"><Link href="/privacy" className="text-slate-300 hover:text-white underline underline-offset-4">Privacy Policy</Link><span>Product images are illustrative. Final specifications remain subject to manufacturer confirmation.</span></div>
         </div>
       </div>
     </footer>
