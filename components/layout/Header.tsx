@@ -16,7 +16,7 @@ export function Header() {
           <BrandLogo size="md" showTagline={false} />
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden xl:flex gap-4">
+        <nav aria-label="Main navigation" className="hidden 2xl:flex gap-4">
           {nav.map((x) => (
             <Link key={x.href} href={x.href} className="text-[12px] text-slate-300 hover:text-[#E4B77A] transition underline-link">
               {x.label}
@@ -24,7 +24,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:flex">
+        <div className="hidden lg:flex">
           <Link className="btn !py-2.5" href="/gulf-buyers#inquiry">
             Send Requirement <ArrowUpRight size={15} />
           </Link>
@@ -35,14 +35,14 @@ export function Header() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className="xl:hidden p-3 border border-white/20"
+          className="2xl:hidden p-3 border border-white/20"
         >
           {open ? <X /> : <Menu />}
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="xl:hidden bg-[#091d33] border-t border-white/10 p-5 grid gap-4">
+        <nav id="mobile-nav" aria-label="Mobile navigation" className="2xl:hidden bg-[#091d33] border-t border-white/10 p-5 grid gap-4">
           <div className="pb-3 border-b border-white/10">
             <BrandLogo size="sm" showTagline={false} />
           </div>
