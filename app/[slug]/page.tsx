@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (slug === 'products') {
     return (
       <>
-        <Intro eyebrow="Capabilities / 02" title="Our Focus Products." desc="Explore product categories we research for Gulf sourcing inquiries. Realistic visual references are included and illustrative 3D views remain available where useful." bg="/images/home-preview.png" />
+        <Intro eyebrow="Capabilities / 02" title="Our Focus Products." desc="Explore product categories we research for Gulf sourcing inquiries. Share your specifications to explore relevant Indian manufacturing options." bg="/images/home-preview.png" />
         <section className="section">
           <div className="wrap space-y-16">
             {products.map((p, i) => (
@@ -190,7 +190,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Image src="/images/gulf-buyers-hero.png" alt="Dubai skyline with sourcing visual" fill className="object-cover object-right" />
               </div>
               <div className="relative z-10 max-w-3xl">
-                <SectionHead eyebrow="Dubai & Gulf backdrop" title="A page with Gulf business context built in." description="This section uses Dubai-inspired visuals including the Burj Khalifa feel in the background, while keeping the content readable and conversion-focused." />
+                <SectionHead eyebrow="Sourcing for Gulf businesses" title="Indian manufacturing options for your next requirement." description="Share product specifications, quantities and delivery expectations. AbhiSource helps research suitable Indian manufacturers and coordinate technical and commercial conversations." />
               </div>
             </div>
             <SectionHead eyebrow="Areas of support" title="What we can coordinate." />
@@ -220,7 +220,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Image src="/images/manufacturers-hero.png" alt="Gujarat manufacturing visual" fill className="object-cover object-center" />
               </div>
               <div className="relative z-10 max-w-3xl">
-                <SectionHead eyebrow="India & Gujarat backdrop" title="A manufacturer page with Bharat and Gujarat industrial feel." description="The background is reinforced with Indian industrial visuals so the page feels locally rooted while still serving an international B2B audience." />
+                <SectionHead eyebrow="Manufacturing partnerships" title="Present your strengths to potential Gulf buyers." description="Tell us about your factory, core products, production capabilities and available certifications so we can evaluate relevant sourcing enquiries." />
               </div>
             </div>
             <SectionHead eyebrow="Partnership support" title="Present your manufacturing capability with clarity." />
@@ -242,7 +242,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   return (
     <>
-      <Intro eyebrow="Contact / 07" title="Let&apos;s Build Better Sourcing Connections." desc="Whether you're sourcing products or manufacturing them, tell us what you have in mind." />
+      <Intro eyebrow="Contact / 07" title="Let’s Build Better Sourcing Connections." desc="Whether you're sourcing products or manufacturing them, tell us what you have in mind." />
       <section className="section">
         <div className="wrap grid lg:grid-cols-[.7fr_1.3fr] gap-14">
           <div>
