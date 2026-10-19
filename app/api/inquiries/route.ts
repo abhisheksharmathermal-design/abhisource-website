@@ -244,7 +244,11 @@ export async function POST(req: NextRequest) {
           text: message,
           attachments: attachment ? [{ filename: attachment.filename, content: attachment.content, contentType: attachment.type }] : undefined,
         });
-        if (!sent.accepted.some((address) => address.toLowerCase() === notificationTo.toLowerCase())) {
+        if (!sent.accepted.some((recipient) => {
+          // Nodemailer may return either an email string or an Address object.
+          const acceptedAddress = typeof recipient === 'string' ? recipient : recipient.address;
+          return acceptedAddress.trim().toLowerCase() === notificationTo.trim().toLowerCase();
+        })) {
           console.error('Gmail SMTP did not accept RFQ recipient', reference);
           return reply(502, 'The RFQ email was not accepted by the mail server. Please contact us directly.');
         }
