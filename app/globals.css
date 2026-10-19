@@ -96,3 +96,9 @@ a{text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:p
 
 /* Media helpers */
 .page-media-card{position:relative;overflow:hidden;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0b2037}
+
+/* Brand refinements: keep identity readable across viewport sizes. */
+.brand-logo{max-width:100%;min-width:0}
+.brand-wordmark-wrap{min-width:0}
+.brand-globe-spin{transform-origin:center;opacity:.9}
+@media(max-width:380px){.brand-logo{gap:6px}.brand-tagline{font-size:8px}}
