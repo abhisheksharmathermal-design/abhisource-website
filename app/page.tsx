@@ -94,7 +94,7 @@ export default function Home() {
             <SectionHead eyebrow="03 / Our Sourcing Approach" title="Designed to keep industrial communication structured." description="A practical sourcing process from requirement capture to follow-up coordination." />
             <div className="mt-10 card flex items-start gap-4">
               <Ship className="gold shrink-0 mt-1" />
-              <p className="muted text-sm leading-relaxed">Wherever extra whitespace appears, the design now uses relevant India–Gulf trade visuals and contextual imagery instead of empty blocks.</p>
+              <p className="muted text-sm leading-relaxed">Our role is to keep technical enquiries, supplier discussions and follow-ups organised so buyers and manufacturers can focus on practical next steps.</p>
             </div>
           </div>
           <div className="space-y-6">
