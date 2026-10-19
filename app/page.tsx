@@ -75,8 +75,8 @@ export default function Home() {
                     <span className="text-[11px] font-mono tracking-[.14em] gold">{p.number} / 05</span>
                     <ArrowUpRight size={20} className="gold opacity-50 group-hover:opacity-100 transition" />
                   </div>
-                  <div className="relative h-[170px] rounded-[8px] overflow-hidden border border-white/10 mb-6 bg-[#0b2037]">
-                    <Image src={p.image} alt={p.name} fill className="object-cover" />
+                  <div className="relative h-[170px] md:h-[200px] rounded-[8px] overflow-hidden border border-white/10 mb-6 bg-[#0b2037]">
+                    <Image src={p.image} alt={p.name} fill className="object-contain p-3" />
                   </div>
                   <h3 className="product-name mb-3">{p.name}</h3>
                   <p className="muted text-sm leading-relaxed">{p.short}</p>
