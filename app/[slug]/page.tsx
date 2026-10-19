@@ -30,19 +30,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function Intro({ eyebrow, title, desc, bg, align = 'left' }: { eyebrow: string; title: string; desc?: string; bg?: string; align?: 'left' | 'center' }) {
   return (
-    <section className="relative py-22 md:py-28 border-b border-white/10 overflow-hidden">
+    <section className="relative py-20 md:py-28 min-h-[360px] md:min-h-[420px] flex items-center border-b border-white/10 overflow-hidden">
       {bg ? (
         <div className="absolute inset-0">
-          <Image src={bg} alt="" fill className="object-cover object-center opacity-25" priority />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,22,43,.95),rgba(6,22,43,.82),rgba(6,22,43,.88))]" />
+          <Image src={bg} alt="" fill className="object-cover object-center opacity-70" priority />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,22,43,.97)_0%,rgba(6,22,43,.83)_48%,rgba(6,22,43,.40)_100%)]" />
         </div>
       ) : (
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,#1d466340,transparent_55%)]" />
       )}
       <div className={`wrap relative z-10 ${align === 'center' ? 'text-center' : ''}`}>
         <p className={`eyebrow mb-7 ${align === 'center' ? 'justify-center' : ''}`}>{eyebrow}</p>
-        <h1 className="display text-5xl md:text-[76px] max-w-4xl leading-[1.07] mx-auto">{title}</h1>
-        {desc ? <p className="muted text-lg max-w-2xl mt-8 leading-relaxed mx-auto">{desc}</p> : null}
+        <h1 className="display text-[clamp(42px,5.2vw,76px)] max-w-4xl leading-[1.08]">{title}</h1>
+        {desc ? <p className="muted text-base md:text-lg max-w-2xl mt-7 leading-relaxed">{desc}</p> : null}
       </div>
     </section>
   );
@@ -87,7 +87,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <h2 className="display text-5xl">Abhishek Sharma</h2>
               <p className="gold mt-3 mb-7">Founder, AbhiSource · Ahmedabad, Gujarat, India</p>
               <p className="muted leading-relaxed">Abhishek Sharma has a background in industrial B2B sales and business development, with exposure to industrial products, engineering drawings, material requirements and inquiry coordination.</p>
-              <p className="muted leading-relaxed mt-4">His earlier work in textile sales and home-loan customer acquisition developed his experience in sales communication and customer relationships. Through AbhiSource, he aims to make cross-border industrial sourcing more organised, responsive and transparent.</p>
+              <p className="muted leading-relaxed mt-4">Through AbhiSource, his focus is on building professional connections between Indian manufacturing capabilities and real sourcing requirements from Gulf businesses.</p>
             </div>
           </div>
         </section>
@@ -113,8 +113,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </div>
                 <div className={i % 2 ? 'lg:order-1' : ''}>
                   <div className="grid gap-4">
-                    <div className="relative h-[290px] rounded-[10px] overflow-hidden border border-white/15 bg-[#0b2037]">
-                      <Image src={p.image} alt={p.name} fill className="object-cover" />
+                    <div className="relative h-[230px] sm:h-[290px] rounded-[10px] overflow-hidden border border-white/15 bg-[#0b2037]">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-3" />
                     </div>
                     <ProductViewer kind={p.kind} />
                     <p className="text-xs muted">Realistic product image plus optional illustrative 3D model. Final specifications remain subject to manufacturer confirmation.</p>
@@ -229,7 +229,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <div className="card flex items-center gap-4" key={x}><CheckCircle2 className="gold shrink-0" /><span>{x}</span></div>
               ))}
             </div>
-            <p className="border-l-2 border-[#C58B52] pl-6 muted text-lg leading-relaxed mb-16 max-w-3xl">No advance sourcing-partnership fee. Commission terms are agreed in writing and linked to qualifying orders and receipt of buyer payment.</p>
+            <p className="border-l-2 border-[#C58B52] pl-6 muted text-lg leading-relaxed mb-16 max-w-3xl">Commercial arrangements, where applicable, are discussed transparently and confirmed in writing before any engagement.</p>
             <div id="inquiry" className="scroll-mt-28 max-w-4xl mx-auto">
               <SectionHead eyebrow="Manufacturer inquiry" title="Introduce your factory." description="Share your product categories, manufacturing capabilities and available documentation." />
               <InquiryForm kind="manufacturer" />
