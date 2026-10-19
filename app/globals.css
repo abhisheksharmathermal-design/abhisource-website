@@ -102,3 +102,15 @@ a{text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:p
 .brand-wordmark-wrap{min-width:0}
 .brand-globe-spin{transform-origin:center;opacity:.9}
 @media(max-width:380px){.brand-logo{gap:6px}.brand-tagline{font-size:8px}}
+
+/* Layout polish across small screens and editorial sections. */
+html,body{max-width:100%;overflow-x:clip}
+.brand-logo{gap:8px}
+.brand-emblem{max-width:25vw}
+.brand-wordmark{object-fit:contain}
+.founder-frame{width:100%;margin-inline:auto}
+.founder-photo{max-height:620px;object-position:center 20%}
+.card img{transition:transform .5s ease}
+.card:hover img{transform:scale(1.025)}
+@media(max-width:767px){.wrap{width:calc(100% - 36px)}.founder-frame{max-width:360px}.brand-tagline{display:none}.card{padding:22px}.section{padding:60px 0}.hero-grid{gap:16px}.hero-globe{height:410px}}
+@media(prefers-reduced-motion:reduce){.card:hover img{transform:none}}
