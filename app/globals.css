@@ -77,3 +77,22 @@ a{text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:p
 .globe-canvas{min-height:0}
 @media(max-width:1050px){.hero-globe{height:520px}}
 @media(max-width:600px){.hero-globe{height:450px}.globe-ui{min-height:0}.globe-canvas{min-height:260px}}
+
+/* Brand logo system */
+.brand-logo{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.brand-emblem{position:relative;flex:none}
+.brand-emblem-img{width:100%;height:auto;display:block}
+.brand-globe-spin{position:absolute;left:47.7%;top:1.8%;border-radius:999px;mix-blend-mode:screen;animation:spinGlobe 16s linear infinite;filter:drop-shadow(0 0 10px rgba(228,183,122,.28))}
+.brand-wordmark-wrap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.brand-wordmark{display:block;max-width:100%}
+.brand-tagline{font:600 9px/1.3 var(--mono);letter-spacing:.08em;color:#cfd8e1;margin-top:3px;text-transform:uppercase}
+@keyframes spinGlobe{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.brand-globe-spin{animation:none}}
+
+/* Founder photo */
+.corner-frame{position:relative;padding:14px;border:1px solid rgba(197,139,82,.25);background:rgba(8,29,51,.65);border-radius:10px;box-shadow:0 16px 40px rgba(2,8,18,.22)}
+.founder-frame{max-width:560px}
+.founder-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#0b2037}
+
+/* Media helpers */
+.page-media-card{position:relative;overflow:hidden;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0b2037}
