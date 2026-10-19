@@ -6,9 +6,9 @@ type Props = {
 };
 
 const sizes = {
-  sm: { emblemW: 56, wordW: 128, globe: 25 },
-  md: { emblemW: 76, wordW: 174, globe: 34 },
-  lg: { emblemW: 110, wordW: 250, globe: 49 },
+  sm: { emblemW: 42, wordW: 114, globe: 19 },
+  md: { emblemW: 54, wordW: 148, globe: 24 },
+  lg: { emblemW: 80, wordW: 205, globe: 36 },
 } as const;
 
 export function BrandLogo({ size = 'md', showTagline = true, className }: Props) {
