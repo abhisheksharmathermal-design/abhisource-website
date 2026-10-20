@@ -28,17 +28,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return p ? { title: p.title, description: p.desc, alternates: { canonical: `/${slug}` } } : {};
 }
 
-function Intro({ eyebrow, title, desc, bg, align = 'left' }: { eyebrow: string; title: string; desc?: string; bg?: string; align?: 'left' | 'center' }) {
+function Intro({ eyebrow, title, desc, theme = 'generic', align = 'left' }: { eyebrow: string; title: string; desc?: string; theme?: 'generic' | 'about' | 'products' | 'gulf' | 'manufacturers'; align?: 'left' | 'center' }) {
   return (
     <section className="relative py-20 md:py-28 min-h-[360px] md:min-h-[420px] flex items-center border-b border-white/10 overflow-hidden">
-      {bg ? (
-        <div className="absolute inset-0">
-          <Image src={bg} alt="" fill className="object-cover object-center opacity-70" priority />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,22,43,.97)_0%,rgba(6,22,43,.83)_48%,rgba(6,22,43,.40)_100%)]" />
+      <div className={`intro-backdrop intro-${theme} absolute inset-0 pointer-events-none`} aria-hidden="true" />
+      {theme === 'products' ? (
+        <div className="intro-product-strip absolute inset-y-0 right-0 hidden lg:grid grid-cols-3 gap-3 items-center pointer-events-none" aria-hidden="true">
+          {products.slice(0, 3).map((product) => <div key={product.slug} className="intro-product-tile"><Image src={product.image} alt="" fill className="object-contain p-2" /></div>)}
         </div>
-      ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,#1d466340,transparent_55%)]" />
-      )}
+      ) : null}
       <div className={`wrap relative z-10 ${align === 'center' ? 'text-center' : ''}`}>
         <p className={`eyebrow mb-7 ${align === 'center' ? 'justify-center' : ''}`}>{eyebrow}</p>
         <h1 className="display text-[clamp(42px,5.2vw,76px)] max-w-4xl leading-[1.08]">{title}</h1>
@@ -67,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (slug === 'about') {
     return (
       <>
-        <Intro eyebrow="The company / 01" title="Your Sourcing Connection Between India and the Gulf." desc="AbhiSource is an Ahmedabad-based industrial sourcing initiative focused on connecting UAE and Gulf buyers with suitable Indian manufacturers." bg="/images/about-preview.png" />
+        <Intro eyebrow="The company / 01" title="Your Sourcing Connection Between India and the Gulf." desc="AbhiSource is an Ahmedabad-based industrial sourcing initiative focused on connecting UAE and Gulf buyers with suitable Indian manufacturers." theme="about" />
         <section className="section">
           <div className="wrap grid md:grid-cols-2 gap-16">
             <div><SectionHead eyebrow="Our purpose" title="Thoughtful sourcing. Clear coordination." /></div>
@@ -99,7 +97,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (slug === 'products') {
     return (
       <>
-        <Intro eyebrow="Capabilities / 02" title="Our Focus Products." desc="Explore product categories we research for Gulf sourcing inquiries. Share your specifications to explore relevant Indian manufacturing options." bg="/images/home-preview.png" />
+        <Intro eyebrow="Capabilities / 02" title="Our Focus Products." desc="Explore product categories we research for Gulf sourcing inquiries. Share your specifications to explore relevant Indian manufacturing options." theme="products" />
         <section className="section">
           <div className="wrap space-y-16">
             {products.map((p, i) => (
@@ -182,13 +180,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (slug === 'gulf-buyers') {
     return (
       <>
-        <Intro eyebrow="For procurement teams / 05" title="Source Industrial Products from India with Greater Clarity." desc="For UAE and Gulf importers, distributors, EPC contractors, procurement managers and industrial traders." bg="/images/gulf-buyers-hero.png" />
+        <Intro eyebrow="For procurement teams / 05" title="Source Industrial Products from India with Greater Clarity." desc="For UAE and Gulf importers, distributors, EPC contractors, procurement managers and industrial traders." theme="gulf" />
         <section className="section">
           <div className="wrap">
             <div className="card mb-14 relative overflow-hidden">
-              <div className="absolute inset-0 opacity-20">
-                <Image src="/images/gulf-buyers-hero.png" alt="Dubai skyline with sourcing visual" fill className="object-cover object-right" />
-              </div>
+              <div className="sourcing-panel sourcing-panel-gulf absolute inset-0" aria-hidden="true" />
               <div className="relative z-10 max-w-3xl">
                 <SectionHead eyebrow="Sourcing for Gulf businesses" title="Indian manufacturing options for your next requirement." description="Share product specifications, quantities and delivery expectations. AbhiSource helps research suitable Indian manufacturers and coordinate technical and commercial conversations." />
               </div>
@@ -212,13 +208,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (slug === 'manufacturers') {
     return (
       <>
-        <Intro eyebrow="For Indian manufacturers / 06" title="Explore Business Opportunities in the Gulf." desc="AbhiSource works with relevant Indian manufacturers interested in connecting with UAE and Gulf buyers." bg="/images/manufacturers-hero.png" />
+        <Intro eyebrow="For Indian manufacturers / 06" title="Explore Business Opportunities in the Gulf." desc="AbhiSource works with relevant Indian manufacturers interested in connecting with UAE and Gulf buyers." theme="manufacturers" />
         <section className="section">
           <div className="wrap">
             <div className="card mb-14 relative overflow-hidden">
-              <div className="absolute inset-0 opacity-20">
-                <Image src="/images/manufacturers-hero.png" alt="Gujarat manufacturing visual" fill className="object-cover object-center" />
-              </div>
+              <div className="sourcing-panel sourcing-panel-india absolute inset-0" aria-hidden="true" />
               <div className="relative z-10 max-w-3xl">
                 <SectionHead eyebrow="Manufacturing partnerships" title="Present your strengths to potential Gulf buyers." description="Tell us about your factory, core products, production capabilities and available certifications so we can evaluate relevant sourcing enquiries." />
               </div>
