@@ -192,3 +192,8 @@ html,body{max-width:100%;overflow-x:clip}
 .brand-wordmark-wrap{display:flex;align-items:flex-start;justify-content:center;min-width:0}
 .brand-wordmark{display:block;max-width:100%;object-fit:contain}
 .brand-globe-spin{display:none!important}
+
+/* Readable real-photography treatment: skyline remains visible on the right. */
+.intro-gulf:before{background-image:linear-gradient(90deg,#06162b 0%,rgba(6,22,43,.94) 28%,rgba(6,22,43,.44) 61%,rgba(6,22,43,.08) 100%),url('https://images.unsplash.com/photo-1581004089744-afec0123376c?auto=format&fit=crop&w=1800&q=88');background-size:cover;background-position:center,right 52%}
+.intro-gulf{background-color:#081b2e}
+.intro-gulf:after{display:none}
