@@ -18,9 +18,7 @@ export default function Home() {
   return (
     <>
       <section className="relative min-h-[calc(100svh-76px)] hero-glow flex items-center border-b border-white/10 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.16] pointer-events-none">
-          <Image src="/images/home-preview.png" alt="India Gulf trade visual" fill className="object-cover object-center" priority />
-        </div>
+        <div className="trade-hero-atmosphere absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="wrap hero-grid py-20 md:py-24 relative z-10">
           <div className="fade-rise max-w-[720px]">
             <p className="eyebrow mb-8">Industrial Sourcing from India to the Gulf</p>
@@ -132,9 +130,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap grid md:grid-cols-2 gap-5">
           <div className="card min-h-[280px] relative overflow-hidden">
-            <div className="absolute inset-0 opacity-25">
-              <Image src="/images/gulf-buyers-hero.png" alt="Dubai sourcing visual" fill className="object-cover object-center" />
-            </div>
+            <div className="sourcing-panel sourcing-panel-gulf absolute inset-0" aria-hidden="true" />
             <div className="relative z-10">
               <p className="eyebrow mb-5">For Gulf Buyers</p>
               <h2 className="display text-4xl mb-4">Source from India with more clarity.</h2>
@@ -143,9 +139,7 @@ export default function Home() {
             </div>
           </div>
           <div className="card min-h-[280px] relative overflow-hidden">
-            <div className="absolute inset-0 opacity-25">
-              <Image src="/images/manufacturers-hero.png" alt="Indian manufacturing visual" fill className="object-cover object-center" />
-            </div>
+            <div className="sourcing-panel sourcing-panel-india absolute inset-0" aria-hidden="true" />
             <div className="relative z-10">
               <p className="eyebrow mb-5">For Indian Manufacturers</p>
               <h2 className="display text-4xl mb-4">Present your capability for Gulf opportunities.</h2>
