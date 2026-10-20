@@ -174,3 +174,21 @@ html,body{max-width:100%;overflow-x:clip}
 .intro-gulf ~ .regional-art svg,.intro-manufacturers ~ .regional-art svg{filter:brightness(1.35) saturate(1.25);opacity:1}
 .intro-backdrop ~ .wrap{position:relative;z-index:2}
 @media(max-width:767px){.intro-gulf ~ .regional-art,.intro-manufacturers ~ .regional-art{width:100%;opacity:.38;mask-image:linear-gradient(90deg,transparent,#000 60%)}}
+
+/* Licensed source photographs, no embedded design copy or fake product catalog. */
+.intro-gulf:before,.intro-manufacturers:before,.intro-about:before{content:"";position:absolute;inset:0;opacity:1;background-repeat:no-repeat;background-size:cover;background-position:center;pointer-events:none}
+.intro-gulf:before{background-image:linear-gradient(90deg,#06162b 0%,rgba(6,22,43,.97) 27%,rgba(6,22,43,.70) 65%,rgba(6,22,43,.22) 100%),url('https://images.unsplash.com/photo-1581004089744-afec0123376c?auto=format&fit=crop&w=1800&q=82');background-position:center,center 55%}
+.intro-manufacturers:before{background-image:linear-gradient(90deg,#06162b 0%,rgba(6,22,43,.97) 31%,rgba(6,22,43,.72) 67%,rgba(6,22,43,.30) 100%),url('https://images.unsplash.com/photo-1777464375799-768774f30542?auto=format&fit=crop&w=1800&q=82');background-position:center,center 53%}
+.intro-about:before{background-image:linear-gradient(90deg,#06162b 0%,rgba(6,22,43,.96) 43%,rgba(6,22,43,.68) 75%,rgba(6,22,43,.50) 100%),url('https://images.unsplash.com/photo-1777464375799-768774f30542?auto=format&fit=crop&w=1800&q=82')}
+.intro-gulf:after,.intro-manufacturers:after,.intro-about:after{display:none}
+.sourcing-panel-gulf{background:linear-gradient(90deg,rgba(6,22,43,.98),rgba(6,22,43,.60)),url('https://images.unsplash.com/photo-1581004089744-afec0123376c?auto=format&fit=crop&w=1800&q=82') center/cover no-repeat}
+.sourcing-panel-india{background:linear-gradient(90deg,rgba(6,22,43,.98),rgba(6,22,43,.60)),url('https://images.unsplash.com/photo-1777464375799-768774f30542?auto=format&fit=crop&w=1800&q=82') center/cover no-repeat}
+.sourcing-panel-gulf:before,.sourcing-panel-india:before{display:none}
+@media(max-width:767px){.intro-gulf:before,.intro-manufacturers:before,.intro-about:before{background-size:cover;opacity:.64}}
+/* Maintain source brand image artwork: prevent stretching and duplicated globe visual. */
+.brand-logo{display:inline-flex;align-items:center;gap:8px;max-width:100%;white-space:nowrap}
+.brand-emblem{position:relative;display:block;flex:none}
+.brand-emblem-img{display:block;width:100%;height:auto;object-fit:contain}
+.brand-wordmark-wrap{display:flex;align-items:flex-start;justify-content:center;min-width:0}
+.brand-wordmark{display:block;max-width:100%;object-fit:contain}
+.brand-globe-spin{display:none!important}
