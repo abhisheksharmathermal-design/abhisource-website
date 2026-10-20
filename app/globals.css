@@ -168,3 +168,9 @@ html,body{max-width:100%;overflow-x:clip}
 .intro-backdrop:after{opacity:.25}
 .intro-backdrop:has(+ .regional-art):after{display:none}
 @media(max-width:767px){.regional-art{width:100%;opacity:.24;mask-image:linear-gradient(90deg,transparent,#000)}}
+
+/* Ensure regional drawings remain clearly visible next to genuine DOM-based copy. */
+.intro-gulf ~ .regional-art,.intro-manufacturers ~ .regional-art{z-index:1;opacity:1;width:52%;mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
+.intro-gulf ~ .regional-art svg,.intro-manufacturers ~ .regional-art svg{filter:brightness(1.35) saturate(1.25);opacity:1}
+.intro-backdrop ~ .wrap{position:relative;z-index:2}
+@media(max-width:767px){.intro-gulf ~ .regional-art,.intro-manufacturers ~ .regional-art{width:100%;opacity:.38;mask-image:linear-gradient(90deg,transparent,#000 60%)}}
