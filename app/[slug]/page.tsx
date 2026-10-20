@@ -37,6 +37,40 @@ function Intro({ eyebrow, title, desc, theme = 'generic', align = 'left' }: { ey
           {products.slice(0, 3).map((product) => <div key={product.slug} className="intro-product-tile"><Image src={product.image} alt="" fill className="object-contain p-2" /></div>)}
         </div>
       ) : null}
+      {(theme === 'gulf' || theme === 'manufacturers') && (
+        <div className="regional-art" aria-hidden="true">
+          {theme === 'gulf' ? (
+            <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="gulfSky" x2="0" y2="1"><stop stopColor="#16435f"/><stop offset="1" stopColor="#07192e"/></linearGradient><linearGradient id="gulfMetal" x2="0" y2="1"><stop stopColor="#cfa777"/><stop offset="1" stopColor="#426681"/></linearGradient></defs>
+              <rect width="900" height="430" fill="url(#gulfSky)"/><circle cx="710" cy="100" r="120" fill="#d4a063" opacity=".08"/>
+              <path d="M0 333h900v97H0z" fill="#071b30"/><path d="M0 337h900" stroke="#cfa777" strokeWidth="2" opacity=".6"/>
+              <g fill="url(#gulfMetal)" opacity=".78">
+                <path d="M475 335V115h14V78h8V52h7V29h5v23h7v26h7v37h13v220z"/>
+                <path d="M465 335V160h80v175z" fill="#1c4660"/><path d="M494 78h27v257h-27z"/>
+                <rect x="278" y="213" width="57" height="122"/><rect x="345" y="160" width="46" height="175"/><rect x="397" y="237" width="62" height="98"/>
+                <rect x="555" y="193" width="43" height="142"/><rect x="610" y="165" width="60" height="170"/><rect x="685" y="228" width="65" height="107"/><rect x="759" y="178" width="36" height="157"/>
+              </g>
+              <g stroke="#d8af76" strokeWidth="1" opacity=".4"><path d="M0 365 Q200 335 430 363 T900 370" fill="none"/><path d="M0 390 Q300 369 560 390 T900 400" fill="none"/></g>
+              <g fill="#f2cd91" opacity=".45">{Array.from({length:25},(_,i)=><rect key={i} x={280+(i%11)*43} y={244+Math.floor(i/11)*26} width="3" height="6"/>)}</g>
+              <path d="M125 335h190l-20 22H146z" fill="#a77a53"/><path d="M170 335V230m0 12h95" stroke="#dab784" strokeWidth="4"/><path d="M190 244l28 45" stroke="#dab784" strokeWidth="2"/>
+            </svg>
+          ) : (
+            <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="factorySky" x2="0" y2="1"><stop stopColor="#1a5266"/><stop offset="1" stopColor="#071d32"/></linearGradient></defs>
+              <rect width="900" height="430" fill="url(#factorySky)"/>
+              <g stroke="#a8c6d1" opacity=".14"><path d="M0 100h900M0 190h900M0 280h900M200 0v430M400 0v430M600 0v430M800 0v430"/></g>
+              <path d="M0 340h900v90H0z" fill="#061b2d"/>
+              <path d="M160 340V190l110-64 95 59 100-52 100 55v152z" fill="#254f61" stroke="#bd9468" strokeWidth="3"/>
+              <path d="M170 220l100-54 95 58 100-52 90 53" fill="none" stroke="#d5ae74" strokeWidth="4"/>
+              <g fill="#102b42" stroke="#7997a6" strokeWidth="2"><rect x="200" y="245" width="70" height="85"/><rect x="297" y="245" width="70" height="85"/><rect x="394" y="245" width="70" height="85"/></g>
+              <g fill="#426779"><rect x="600" y="190" width="38" height="150"/><rect x="655" y="153" width="33" height="187"/><rect x="707" y="220" width="38" height="120"/></g>
+              <g fill="none" stroke="#d7ae79" strokeWidth="5"><circle cx="790" cy="274" r="49"/><circle cx="790" cy="274" r="23"/><path d="M742 274h96M790 225v98"/></g>
+              <path d="M110 340v-120h28v120M124 220v-80" stroke="#d3a26d" strokeWidth="8" fill="none"/>
+              <path d="M75 142h190" stroke="#d3a26d" strokeWidth="6"/><path d="M124 140l90 48" stroke="#d3a26d" strokeWidth="3"/>
+            </svg>
+          )}
+        </div>
+      )}
       <div className={`wrap relative z-10 ${align === 'center' ? 'text-center' : ''}`}>
         <p className={`eyebrow mb-7 ${align === 'center' ? 'justify-center' : ''}`}>{eyebrow}</p>
         <h1 className="display text-[clamp(42px,5.2vw,76px)] max-w-4xl leading-[1.08]">{title}</h1>
