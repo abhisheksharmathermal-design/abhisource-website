@@ -5,10 +5,10 @@ import {
   Scale, UserRound, ClipboardCheck, ScanSearch, Globe2, Factory,
 } from 'lucide-react';
 import { HeroValve } from '@/components/ui/HeroValve';
-import { ValveGlyph } from '@/components/ui/ValveGlyph';
+import { ProductMedia } from '@/components/ui/ProductMedia';
 import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { CtaBand } from '@/components/ui/CtaBand';
-import { site, waLink } from '@/lib/site';
+import { site, waLink, valves, castings } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'AbhiSource | Industrial Valve Suppliers India · Valve Sourcing Gujarat' },
@@ -132,8 +132,8 @@ export default function HomePage() {
           </div>
           <div className="grid grid--2">
             <Link href="/products#valves" className="card card--hover source-card reveal">
-              <div className="source-card__art">
-                <ValveGlyph kind="gate" /><ValveGlyph kind="butterfly" /><ValveGlyph kind="ball" />
+              <div className="source-card__photos">
+                {valves.filter((v) => v.image).slice(0, 3).map((v) => <ProductMedia key={v.slug} item={v} sizes="(min-width: 640px) 180px, 30vw" />)}
               </div>
               <p className="index">01 · Industrial Valves</p>
               <h3 className="card__title" style={{ fontSize: 'clamp(30px, 3vw, 40px)', marginTop: 10 }}>Industrial Valves</h3>
@@ -146,8 +146,8 @@ export default function HomePage() {
               <span className="text-link">View valves <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden /></span>
             </Link>
             <Link href="/products#castings" className="card card--hover source-card reveal" data-delay="1">
-              <div className="source-card__art">
-                <ValveGlyph kind="valve-casting" /><ValveGlyph kind="pump-casting" /><ValveGlyph kind="eng-casting" />
+              <div className="source-card__photos">
+                {castings.slice(0, 3).map((c) => <ProductMedia key={c.slug} item={c} sizes="(min-width: 640px) 180px, 30vw" />)}
               </div>
               <p className="index">02 · Engineering Castings</p>
               <h3 className="card__title" style={{ fontSize: 'clamp(30px, 3vw, 40px)', marginTop: 10 }}>Engineering Castings</h3>

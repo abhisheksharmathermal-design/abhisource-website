@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { ValveGlyph } from '@/components/ui/ValveGlyph';
+import { ProductMedia } from '@/components/ui/ProductMedia';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { valves, castings, castingGrades, type CatalogueItem } from '@/lib/site';
@@ -16,10 +16,7 @@ export const metadata: Metadata = {
 function Item({ item, i }: { item: CatalogueItem; i: number }) {
   return (
     <article className="card card--hover product reveal" data-delay={String(i % 3)} id={item.slug}>
-      <div className="product__head">
-        <ValveGlyph kind={item.glyph} className="product__glyph" />
-        <span className="badge-illustrative">Illustrative</span>
-      </div>
+      <ProductMedia item={item} />
       <h3 className="card__title">{item.name}</h3>
       <p>{item.description}</p>
       <div className="tags">{item.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
@@ -76,8 +73,8 @@ export default function ProductsPage() {
           </div>
           <div className="grid grid--3">{castings.map((c, i) => <Item key={c.slug} item={c} i={i} />)}</div>
           <p className="small muted" style={{ marginTop: 32 }}>
-            Icons are illustrative line drawings, not product photos. No prices or stock are listed: every item is quoted
-            fresh by the manufacturer against your RFQ.
+            Images and line drawings are illustrative, not photos of a specific manufacturer's product. No prices or stock are
+            listed: every item is quoted fresh by the manufacturer against your RFQ.
           </p>
         </div>
       </section>

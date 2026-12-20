@@ -209,9 +209,9 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 }
 .site-header.is-open { background: var(--navy-900); }
 .site-header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.site-header__logo { display: block; flex: none; }
-.site-header__logo img { width: 136px; height: auto; }
-@media (min-width: 480px) { .site-header__logo img { width: 176px; } }
+.site-header__logo { display: flex; align-items: center; flex: none; }
+
+
 .site-nav { display: none; gap: 30px; }
 .site-nav a { font-size: 14px; font-weight: 500; color: var(--text-body); position: relative; padding-block: 6px; transition: color var(--t-mid) var(--ease); }
 .site-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--copper-500); transform: scaleX(0); transform-origin: left; transition: transform var(--t-slow) var(--ease); }
@@ -233,7 +233,6 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   .site-nav { display: flex; }
   .menu-btn, .mobile-nav { display: none; }
 }
-@media (max-width: 380px) { .site-header .btn--sm { padding-inline: 12px; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(64px, 8vw, 120px); margin-top: calc(-1 * var(--nav-h)); padding-top: calc(var(--nav-h) + clamp(32px, 6vw, 88px)); }
@@ -317,8 +316,6 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 
 /* ---------- product item ---------- */
 .product { display: flex; flex-direction: column; }
-.product__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
-.product__glyph { width: 72px; height: 72px; color: var(--gold-300); }
 .product p { font-size: 15px; margin-bottom: 18px; }
 .product .tags { margin-bottom: 24px; }
 .product .btn { margin-top: auto; align-self: flex-start; }
@@ -396,7 +393,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .site-footer { background: #041122; border-top: 1px solid var(--hairline); padding: clamp(56px, 7vw, 96px) 0 32px; font-size: 15px; }
 .site-footer__grid { display: grid; gap: 40px; }
 @media (min-width: 768px) { .site-footer__grid { grid-template-columns: 1.6fr 1fr 1.3fr; } }
-.site-footer__brand img { width: 210px; height: auto; }
+
 .site-footer__tagline { margin-top: 16px; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--gold-300); }
 .site-footer h2 { font: 500 12px/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -446,3 +443,63 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .glyph .hl { stroke: var(--gold-300); stroke-width: 2; }
 .glyph .hatch { stroke: var(--copper-500); stroke-width: 1; opacity: 0.7; }
 .form__row--3 { align-items: end; }
+
+/* ---------- brand lockup ---------- */
+.logo { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+.logo__mark { width: auto; height: 40px; flex: none; filter: drop-shadow(0 2px 10px rgba(197, 139, 82, 0.25)); }
+.logo__word { font-family: var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; white-space: nowrap; }
+.logo__abhi {
+  background: linear-gradient(180deg, #ffffff 0%, #e6ebf1 45%, #aeb9c6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.logo__source {
+  background: linear-gradient(180deg, #f6d29a 0%, #e4a85e 45%, #c27a3a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (min-width: 480px) { .logo__mark { height: 46px; } .logo__word { font-size: 25px; } }
+.logo--lg .logo__mark { height: 64px; }
+.logo--lg .logo__word { font-size: 32px; }
+@media (max-width: 479px) {
+  .site-header .logo { gap: 7px; }
+  .site-header .logo__mark { height: 34px; }
+  .site-header .logo__word { font-size: 19px; }
+  .site-header .btn--sm { padding-inline: 13px; }
+  .site-header .btn--sm svg { display: none; }
+  .site-header__actions { gap: 8px; }
+}
+@media (max-width: 374px) {
+  .site-header .logo__mark { height: 30px; }
+  .site-header .logo__word { font-size: 17px; }
+  .site-header .btn--sm { padding-inline: 10px; font-size: 12.5px; }
+}
+
+/* founder portrait */
+.founder { position: relative; max-width: 400px; border-radius: 8px; overflow: hidden; border: 1px solid var(--hairline); box-shadow: var(--shadow); }
+.founder::before, .founder::after { content: ''; position: absolute; width: 16px; height: 16px; border-color: var(--copper-500); border-style: solid; z-index: 1; }
+.founder::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.founder::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+.founder__img { width: 100%; height: auto; display: block; }
+
+/* ---------- product media frame ---------- */
+.media {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; margin-bottom: 22px;
+  background: radial-gradient(70% 70% at 50% 45%, #13355a 0%, #0a1d36 70%);
+  border: 1px solid var(--hairline);
+}
+.media__img { object-fit: cover; transition: transform var(--t-slow) var(--ease); }
+.card--hover:hover .media__img { transform: scale(1.04); }
+.media--glyph { display: grid; place-items: center; }
+.media--glyph::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(185, 197, 210, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(185, 197, 210, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.media__glyph { width: 46%; height: auto; position: relative; z-index: 1; }
+.media__badge {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2; padding: 4px 8px; border-radius: 999px;
+  background: rgba(6, 22, 43, 0.75); color: var(--text-muted);
+  font: 500 10px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.source-card__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; }
+.source-card__photos .media { margin-bottom: 0; }
+.source-card__photos .media__badge { right: 6px; bottom: 6px; padding: 3px 6px; font-size: 8px; letter-spacing: 0.1em; }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { Logo } from '@/components/ui/Logo';
 import { Mail, MessageCircle, Phone, MapPin, Linkedin, Instagram } from 'lucide-react';
 import { nav, site, waLink } from '@/lib/site';
 
@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <Image src="/logo.svg" alt="AbhiSource" width={280} height={70} />
+            <Logo size="lg" />
             <p className="site-footer__tagline">{site.tagline}</p>
             <p className="muted small" style={{ marginTop: 14, maxWidth: '42ch' }}>
               Industrial valve and casting sourcing from partner manufacturers in India. Factory rates, zero markup.

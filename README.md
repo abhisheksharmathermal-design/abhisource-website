@@ -17,6 +17,15 @@ Valve and casting sourcing from Ahmedabad: one RFQ, up to 3 factory quotes, fact
 
 Old URLs `/contact`, `/why-abhisource` and `/gulf-buyers` redirect to the closest new page (`next.config.ts`).
 
+## Brand and images
+
+- `public/brand/emblem.png`: the gold A + globe emblem, cut from the official logo artwork. Used with the
+  typeset "AbhiSource" wordmark in the header and footer (`components/ui/Logo.tsx`).
+- `public/brand/abhisource-logo-full.jpg`: the full logo artwork (used in search data).
+- `app/icon.png`, `app/apple-icon.png`: favicon and phone home-screen icon.
+- `public/images/founder-abhishek-sharma.jpg`: founder photo on `/about`.
+- `public/images/products/`: product images (AI-generated, marked "Illustrative" on the site).
+
 ## Where to change things
 
 - **All contact data, the phone number, links, Udyam number, product list:** `lib/site.ts` (one file).
@@ -55,8 +64,9 @@ Hostinger: import the GitHub repo as a Node.js app, build command `npm run build
 
 ## Owner TODOs
 
-- Emblem-only logo file (for favicon and the compact mobile header). Search for `TODO(owner)`.
+- Product images for the items that still show a line drawing (butterfly, check, knife gate, plug,
+  strainer, actuated, and the three castings). Save a 4:3 image in `public/images/products/` and set
+  `image:` for that item in `lib/site.ts`. Real photos from partner factories (with permission) are best.
 - Live domain for `NEXT_PUBLIC_SITE_URL`.
 - SMTP password (Gmail App Password or domain mailbox password).
 - Review FAQ answers, the founder story and the "who pays what" table wording.
-- Optional founder photo.

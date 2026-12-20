@@ -8,7 +8,7 @@ import { RevealObserver } from '@/components/ui/RevealObserver';
 import { site } from '@/lib/site';
 
 const display = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
-const sans = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans', display: 'swap' });
+const sans = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const description =
@@ -35,7 +35,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'AbhiSource | Factory rates. Zero markup.', description: site.promise, images: ['/og.png'] },
   robots: { index: true, follow: true },
-  // TODO(owner): favicon / app icon needs an emblem-only logo file (see README "What I need from you").
 };
 
 export const viewport: Viewport = { themeColor: '#06162B', width: 'device-width', initialScale: 1 };
@@ -48,11 +47,11 @@ const jsonLd = {
       '@id': `${site.url}/#org`,
       name: site.name,
       url: site.url,
-      logo: `${site.url}/logo.png`,
+      logo: `${site.url}/brand/abhisource-logo-full.jpg`,
       email: site.email,
       telephone: site.phone.schema,
       slogan: site.tagline,
-      founder: { '@type': 'Person', name: site.founder },
+      founder: { '@type': 'Person', name: site.founder, image: `${site.url}/images/founder-abhishek-sharma.jpg` },
       sameAs: [site.linkedin, site.instagram.url],
       contactPoint: [{ '@type': 'ContactPoint', telephone: site.phone.schema, email: site.email, contactType: 'sales', areaServed: 'IN' }],
     },
@@ -62,7 +61,7 @@ const jsonLd = {
       name: site.name,
       description,
       url: site.url,
-      image: `${site.url}/og.png`,
+      image: [`${site.url}/og.png`, `${site.url}/brand/abhisource-logo-full.jpg`],
       email: site.email,
       telephone: site.phone.schema,
       address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },

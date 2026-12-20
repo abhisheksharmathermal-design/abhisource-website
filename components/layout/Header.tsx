@@ -1,11 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
 import { nav, site, waLink } from '@/lib/site';
+import { Logo } from '@/components/ui/Logo';
 
 export function Header() {
   const pathname = usePathname();
@@ -31,9 +31,8 @@ export function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="container site-header__inner">
-        {/* TODO(owner): on mobile, swap to an emblem-only logo once you provide that file. */}
         <Link href="/" className="site-header__logo" aria-label="AbhiSource home">
-          <Image src="/logo.svg" alt="AbhiSource" width={280} height={70} priority />
+          <Logo priority />
         </Link>
 
         <nav className="site-nav" aria-label="Main">

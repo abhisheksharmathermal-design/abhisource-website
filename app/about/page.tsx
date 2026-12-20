@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { site, waLink } from '@/lib/site';
@@ -22,11 +23,21 @@ export default function AboutPage() {
 
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="story-title">
         <div className="container split">
-          <div className="split__sticky reveal">
-            <p className="eyebrow">Founder</p>
+          <div className="split__sticky">
+            <figure className="founder">
+              <Image
+                src="/images/founder-abhishek-sharma.jpg"
+                alt={`${site.founder}, founder of AbhiSource`}
+                width={960}
+                height={1200}
+                sizes="(min-width: 960px) 400px, 90vw"
+                priority
+                className="founder__img"
+              />
+            </figure>
+            <p className="eyebrow" style={{ marginTop: 28 }}>Founder</p>
             <h2 id="story-title" className="h2">{site.founder}</h2>
             <p className="coords" style={{ marginTop: 18 }}>Ahmedabad · {site.coordinates}</p>
-            {/* TODO(owner): add a founder photo (e.g. /public/images/founder.jpg) if you would like one here. */}
           </div>
           <div className="prose reveal" data-delay="1">
             {/* TODO(owner): review and extend this story in your own words. Add only facts you are happy to publish. */}

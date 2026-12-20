@@ -74,16 +74,22 @@ export type CatalogueItem = {
   category: RfqCategory;
   description: string;
   tags: string[];
+  /**
+   * Optional product image in /public/images/products (4:3, about 1024x768).
+   * Without it the card shows a large line illustration instead.
+   * To add one: save e.g. /public/images/products/butterfly-valves.jpg and set image: '/images/products/butterfly-valves.jpg'.
+   */
+  image?: string;
 };
 
 export const valves: CatalogueItem[] = [
-  { slug: 'gate-valves', name: 'Gate Valves', glyph: 'gate', category: 'Gate',
+  { slug: 'gate-valves', image: '/images/products/gate-valves.jpg', name: 'Gate Valves', glyph: 'gate', category: 'Gate',
     description: 'On/off isolation for water, steam, oil and process lines. Rising or non-rising stem, flanged or butt-weld ends, as per your specification.',
     tags: ['Isolation', 'Full bore'] },
-  { slug: 'globe-valves', name: 'Globe Valves', glyph: 'globe', category: 'Globe',
+  { slug: 'globe-valves', image: '/images/products/globe-valves.jpg', name: 'Globe Valves', glyph: 'globe', category: 'Globe',
     description: 'Throttling and flow regulation where tight shut-off and controllability matter, including steam and utility services.',
     tags: ['Throttling', 'Steam'] },
-  { slug: 'ball-valves', name: 'Ball Valves', glyph: 'ball', category: 'Ball',
+  { slug: 'ball-valves', image: '/images/products/ball-valves.jpg', name: 'Ball Valves', glyph: 'ball', category: 'Ball',
     description: 'Quarter-turn shut-off in one-, two- and three-piece designs, floating or trunnion mounted, screwed, socket-weld or flanged.',
     tags: ['Quarter-turn', 'Shut-off'] },
   { slug: 'butterfly-valves', name: 'Butterfly Valves', glyph: 'butterfly', category: 'Butterfly',
