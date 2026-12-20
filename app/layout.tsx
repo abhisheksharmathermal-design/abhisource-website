@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFab } from '@/components/layout/WhatsAppFab';
 import { RevealObserver } from '@/components/ui/RevealObserver';
+import { Analytics } from '@/components/layout/Analytics';
 import { site } from '@/lib/site';
 
 const display = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFab />
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );

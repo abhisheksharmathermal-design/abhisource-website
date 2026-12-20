@@ -61,7 +61,9 @@ export default function PrivacyPage() {
             status page shows it only to someone who enters both the reference and the email address used for the RFQ. Our hosting and email providers process this data on our behalf.
           </p>
           <p>
-            The website does not use advertising cookies or third-party tracking scripts. Links to WhatsApp, LinkedIn,
+            To understand how visitors use the website, we use Google Analytics and Microsoft Clarity. They set cookies
+            and record usage data, such as pages visited, clicks and scrolling, and Clarity can replay a visit with
+            sensitive fields masked. We do not use advertising cookies. Links to WhatsApp, LinkedIn,
             Instagram and Google Maps open those services under their own privacy terms.
           </p>
         </Block>

@@ -23,14 +23,17 @@ const serverless = process.env.NETLIFY === 'true' || Boolean(process.env.VERCEL)
 const maxFileMb = Number(process.env.NEXT_PUBLIC_MAX_FILE_MB) || (serverless ? 4 : 8);
 const maxTotalMb = Number(process.env.NEXT_PUBLIC_MAX_TOTAL_MB) || (serverless ? 4 : 10);
 
-// Only our own files are loaded. Inline scripts/styles are needed by Next.js on static pages.
+// Our own files, plus the analytics below. Inline scripts/styles are needed by Next.js on static pages.
+// Google Analytics and Microsoft Clarity (see lib/analytics.ts) are the only third-party scripts allowed.
+const ga = 'https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com';
+const clarity = 'https://*.clarity.ms https://c.bing.com';
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${ga} ${clarity}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self' ${ga} ${clarity}`,
   "frame-ancestors 'self'",
   "form-action 'self'",
   "base-uri 'self'",
