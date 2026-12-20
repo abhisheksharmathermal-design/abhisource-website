@@ -4,8 +4,8 @@
 
 | काम | कहाँ | ख़र्च |
 |---|---|---|
-| Domain (जैसे `abhisource.com` या `abhisource.in`) और उसका DNS | GoDaddy | domain का सालाना शुल्क |
-| Business mailbox (जैसे `abhishek@abhisource.com`) | GoDaddy Professional Email | mailbox का शुल्क |
+| Domain `abhisource.in` और उसका DNS | GoDaddy | domain का सालाना शुल्क |
+| Business mailbox (जैसे `abhishek@abhisource.in`) | GoDaddy Professional Email | mailbox का शुल्क |
 | वेबसाइट (hosting), SSL, GitHub से auto-deploy | Netlify (free plan) | ₹0 |
 
 > **सबसे ज़रूरी नियम:** GoDaddy में **nameservers मत बदलिए।** DNS GoDaddy में ही रहेगा, ताकि email अपने-आप चलता रहे।
@@ -15,6 +15,20 @@
 >
 > GoDaddy और Netlify अपने बटनों के नाम बदलते रहते हैं। हूबहू नाम न मिले तो उसी मतलब वाला विकल्प चुनें।
 
+## अभी की स्थिति: `abhisource.in` (20 दिसंबर 2026)
+
+| चीज़ | स्थिति | आगे क्या |
+|---|---|---|
+| Domain `abhisource.in` | ख़रीदा हुआ, 19 दिसंबर 2027 तक | — |
+| `.in` KYC | DigiLocker से जमा, GoDaddy की मंज़ूरी बाक़ी (24 घंटे तक) | तब तक domain **hold** पर है और DNS में Edit बंद है। बस इंतज़ार करें। |
+| Professional Email (Pro Light) | ख़रीदा हुआ, mailbox अभी नहीं बना | KYC मंज़ूर होने के बाद भाग 1 का चरण 5 |
+| DNS | GoDaddy nameservers, A `@` = Parked, CNAME `www` → `abhisource.in`, एक DMARC record | KYC के बाद भाग 5। DMARC वाला TXT record **रहने दें**। |
+| Auto-renew | **बंद**, और renewal के payment method में दिक़्क़त दिखा रहा है | Payment method ठीक करें और auto-renew ON करें (भाग 1, चरण 4) |
+| GoDaddy अकाउंट email | verify नहीं | Banner पर क्लिक करके verify करें: domain की हर सूचना इसी email पर आती है |
+
+**सही क्रम:** Netlify पर deploy अभी (भाग 2–3, SMTP के लिए फ़िलहाल Gmail) → KYC मंज़ूरी → mailbox बनाएँ → Netlify में
+domain जोड़ें (भाग 4) → GoDaddy DNS के 2 records (भाग 5) → HTTPS (भाग 6) → SMTP को नए mailbox पर बदलें → टेस्ट (भाग 7)।
+
 ---
 
 ## भाग 1: GoDaddy से domain और mailbox ख़रीदें
@@ -23,8 +37,10 @@
    और domain पर **Domain Lock** ON रखें: यही सुरक्षा मुफ़्त में मिल जाती है।
 2. **Professional Email** लें। ख़रीदने से पहले **renewal price** देखें; 12 महीने का विकल्प सस्ता पड़े तो वही लें।
 3. SSL, Website Builder, GoDaddy hosting जैसे बाक़ी add-on **skip** करें। Netlify पर SSL मुफ़्त है।
-4. Auto-renew ON रखें, ताकि domain कभी expire न हो।
-5. ख़रीदने के बाद GoDaddy में **Email & Office** खोलकर mailbox बनाएँ (जैसे `abhishek@abhisource.com`) और उसका पासवर्ड रखें।
+4. Auto-renew ON रखें, ताकि domain कभी expire न हो। GoDaddy payment method में दिक़्क़त बताए तो पहले
+   **Payment methods** में कार्ड या UPI ठीक करें, फिर domain की settings में **Auto-renew** ON करें।
+   `.in` domain expire होने पर कोई और उसे ख़रीद सकता है।
+5. ख़रीदने के बाद GoDaddy में **Email & Office** खोलकर mailbox बनाएँ (जैसे `abhishek@abhisource.in`) और उसका पासवर्ड रखें।
    GoDaddy इसी domain के DNS में email वाले records (MX, SPF) अपने-आप जोड़ देता है।
 
 ### Mailbox की SMTP जानकारी लिखकर रखें
@@ -63,16 +79,18 @@ Dashboard में कुछ और लिखा हो तो **वही** �
 
 | Name | Value | ज़रूरी? |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://www.आपका-domain` (जैसे `https://www.abhisource.com`) | हाँ |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.आपका-domain` (जैसे `https://www.abhisource.in`) | हाँ |
 | `SMTP_HOST` | भाग 1 की तालिका से (या Gmail के लिए `smtp.gmail.com`) | हाँ |
 | `SMTP_PORT` | `465` (Microsoft 365 में `587`) | हाँ |
-| `SMTP_USER` | पूरा mailbox पता, जैसे `abhishek@abhisource.com` | हाँ |
+| `SMTP_USER` | पूरा mailbox पता, जैसे `abhishek@abhisource.in` | हाँ |
 | `SMTP_PASS` | उस mailbox का पासवर्ड (Gmail हो तो App Password) | हाँ |
-| `LEAD_TO_EMAIL` | जहाँ RFQ चाहिए, जैसे `abhishek@abhisource.com` या Gmail | हाँ |
+| `LEAD_TO_EMAIL` | जहाँ RFQ चाहिए, जैसे `abhishek@abhisource.in` या Gmail | हाँ |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | सिर्फ़ RFQ tracking के लिए (`SETUP_HI.md` में "RFQ ट्रैकिंग") | नहीं |
 
 ध्यान दें:
 
+- `NEXT_PUBLIC_SITE_URL` को **domain चालू होने और ताला (HTTPS) दिखने के बाद ही** डालें। पहले डाल दिया तो Google को
+  ऐसा पता दिखेगा जो अभी खुलता नहीं।
 - `NEXT_PUBLIC_SITE_URL` न डालें तो वेबसाइट Netlify का पता अपने-आप ले लेती है। पर custom domain जुड़ने के बाद इसे
   ज़रूर डालें, ताकि Google और link preview में आपका domain दिखे।
 - Variable बदलने के बाद हमेशा **Deploys → Trigger deploy → Clear cache and deploy site** करें।
@@ -84,7 +102,7 @@ Dashboard में कुछ और लिखा हो तो **वही** �
 ## भाग 4: Netlify में domain जोड़ें
 
 1. Netlify में प्रोजेक्ट → **Domain management → Add a domain** → `www.आपका-domain` लिखें
-   (जैसे `www.abhisource.com`) → **Verify** → **Add domain**।
+   (जैसे `www.abhisource.in`) → **Verify** → **Add domain**।
 2. Netlify पूछे कि "Netlify DNS" इस्तेमाल करें या नहीं, तो **Netlify DNS मत चुनिए।** हमें बाहरी (GoDaddy) DNS रखना है।
    Netlify आपको दिखाएगा कि GoDaddy में कौन-से records डालने हैं।
 3. Netlify बिना-`www` वाला domain भी जोड़ देगा और उसे `www` पर redirect करेगा। **Primary domain** `www` वाला रखें
