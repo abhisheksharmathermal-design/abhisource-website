@@ -1,3 +1,5 @@
+> **Note (Dec 2026):** the site was repositioned as a valve & casting sourcing desk ("Your outsourced valve purchase desk"). The visual system below still applies; the positioning, page list and copy in this file are superseded by `lib/site.ts` and the pages in `app/`. The 3D globe has been replaced by an SVG hero.
+
 # AbhiSource Design System
 
 **AbhiSource — Industrial Sourcing from India to the Gulf.** An independent, commission-based B2B sourcing and business-development partner founded by Abhishek Sharma (Ahmedabad, Gujarat, India). It helps UAE/Gulf buyers find suitable Indian manufacturers of industrial and electrical products, and helps Indian manufacturers (Rajkot, Jamnagar, Ahmedabad and beyond) explore Gulf opportunities.

@@ -1,53 +1,277 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import {ArrowUpRight, ArrowRight, Factory, Ship, Globe2, FileText, Search, Ruler, MessagesSquare, ShieldCheck, Zap} from 'lucide-react';
-import {GlobeLoader} from '@/components/3d/GlobeLoader';
-import {SectionHead} from '@/components/ui/Section';
-import {products,steps} from '@/lib/site';
-const why=[
- {icon:Globe2,title:'Gulf Market Focus',body:'Focused on sourcing enquiries from UAE and Gulf buyers, including distributors, EPC contractors and industrial traders.'},
- {icon:Ruler,title:'Industrial Product Understanding',body:'Familiarity with specifications, engineering drawings, materials and technical enquiries.'},
- {icon:Search,title:'Manufacturer Evaluation',body:'Research and shortlisting based on relevant capability and buyer-specific requirements.'},
- {icon:FileText,title:'Documentation Coordination',body:'Support requesting and reviewing available technical and commercial documentation where applicable.'},
- {icon:Zap,title:'AI-Assisted Research',body:'Modern research tools help identify relevant opportunities and organise sourcing communications.'},
- {icon:MessagesSquare,title:'Transparent Communication',body:'Clear written follow-ups and structured coordination throughout the sourcing process.'}
+import {
+  ArrowRight, ArrowUpRight, MessageCircle, BadgeCheck, MapPin, Wrench, IndianRupee,
+  Scale, UserRound, ClipboardCheck, ScanSearch, Globe2, Factory,
+} from 'lucide-react';
+import { HeroValve } from '@/components/ui/HeroValve';
+import { ValveGlyph } from '@/components/ui/ValveGlyph';
+import { Faq, type FaqItem } from '@/components/ui/Faq';
+import { CtaBand } from '@/components/ui/CtaBand';
+import { site, waLink } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: { absolute: 'AbhiSource | Industrial Valve Suppliers India · Valve Sourcing Gujarat' },
+  description:
+    'Send one valve RFQ, get up to 3 verified factory quotes side by side. Gate, globe, ball, butterfly and check valves plus valve castings from Indian manufacturers. Ahmedabad, Gujarat. Zero markup.',
+  alternates: { canonical: '/' },
+};
+
+const steps = [
+  ['01', 'Send RFQ', 'Specs, quantity, delivery city and your datasheet or drawing, by form, email or WhatsApp.'],
+  ['02', 'We match partner factories', 'We shortlist partner manufacturers in India that make that valve or casting, and clarify gaps with you.'],
+  ['03', 'Up to 3 quotes, side by side', 'You receive comparable factory quotes on one page: price, delivery, material, documents and terms.'],
+  ['04', 'Order, inspection & dispatch', 'You choose. We follow up the order, support pre-dispatch inspection and track it to dispatch.'],
+] as const;
+
+const why = [
+  { icon: IndianRupee, title: 'Factory rate, zero markup', text: 'You pay the rate the factory quotes. AbhiSource adds nothing on top and charges the buyer no fee.' },
+  { icon: Scale, title: 'Quotes compared on one page', text: 'Up to 3 quotes laid out line by line, so price, delivery, material and documents are easy to compare.' },
+  { icon: UserRound, title: 'One point of contact', text: 'One person handles your RFQ from first clarification to dispatch, so you are not chasing several factories.' },
+  { icon: ClipboardCheck, title: 'Pre-dispatch inspection support', text: 'We help arrange inspection before dispatch. Third-party inspection can be arranged on request.' },
 ];
-export default function Home(){return <>
- <section className="relative min-h-[calc(100svh-76px)] hero-glow flex items-center border-b border-white/10 overflow-hidden">
-  <div className="wrap hero-grid py-20 md:py-24 relative z-10">
-   <div className="fade-rise max-w-[720px]">
-    <p className="eyebrow mb-8">Industrial Sourcing from India to the Gulf</p>
-    <h1 className="display text-[clamp(56px,6.3vw,99px)]">Connecting Indian Industry <em className="editorial-accent">to the Gulf.</em></h1>
-    <p className="muted text-[17px] md:text-[19px] leading-relaxed mt-7 max-w-[530px]">Industrial and electrical sourcing support for Gulf buyers and Indian manufacturers.</p>
-    <div className="mt-9 flex flex-wrap gap-3"><Link href="/gulf-buyers#inquiry" className="btn">Send Your Requirement <ArrowUpRight size={16}/></Link><Link href="/manufacturers#inquiry" className="btn outline">Become a Manufacturing Partner <ArrowUpRight size={16}/></Link></div>
-    <div className="mt-12 border-t border-white/15 pt-5 flex flex-wrap items-center gap-4 text-[11px] text-slate-400 font-mono tracking-widest">AHMEDABAD · INDIA <span className="gold">↗</span> UAE &amp; GULF <span className="opacity-50">|</span> INDEPENDENT SOURCING</div>
-   </div>
-   <div className="hero-globe" aria-label="Globe and India to UAE sourcing concept">
-    <GlobeLoader/>
-   </div>
-  </div>
-  <div aria-hidden="true" className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[10px] font-mono tracking-[.2em] text-slate-400">SCROLL <span className="h-8 w-px bg-gradient-to-b from-[#C58B52] to-transparent"/></div>
- </section>
- <section className="section"><div className="wrap grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-24 items-end">
-  <div><p className="eyebrow mb-7">01 / Introduction</p><h2 className="display text-[clamp(42px,5vw,76px)]">A focused sourcing connection <em className="editorial-accent">between two markets.</em></h2></div>
-  <div><p className="text-lg md:text-xl leading-[1.8]">AbhiSource is an Ahmedabad-based industrial sourcing initiative connecting Gulf product requirements with potential Indian manufacturing capabilities.</p><p className="muted mt-5 leading-loose">We support supplier research, specification discussions, documentation requests and commercial coordination. We are not a manufacturer, customs broker or freight forwarder.</p><Link href="/about" className="underline-link mt-7">Discover AbhiSource <ArrowUpRight size={16}/></Link></div>
- </div></section>
- <section className="section bg-[#04101F] border-y border-white/10"><div className="wrap">
-  <div className="flex flex-wrap items-end justify-between gap-8 mb-12"><div><p className="eyebrow mb-7">02 / Our Focus Products</p><h2 className="display section-title">Industrial &amp; Electrical Components.</h2></div><Link href="/products" className="underline-link">Explore products <ArrowUpRight size={16}/></Link></div>
-  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{products.map((p,i)=><Link key={p.slug} href={`/products#${p.slug}`} className={`card group flex flex-col justify-between min-h-[280px] ${i===0?'lg:col-span-2':''}`}>
-   <div className="flex justify-between items-start"><span className="text-[11px] font-mono tracking-[.14em] gold">{p.number} / 05</span><ArrowUpRight size={20} className="gold group-hover:translate-x-1 group-hover:-translate-y-1 transition"/></div>
-   <div className="text-right opacity-15 group-hover:opacity-30 transition" aria-hidden="true"><Factory size={i===0?94:64} strokeWidth={.6} className="inline-block text-[#E4B77A]"/></div>
-   <div><h3 className="product-name max-w-[580px]">{p.name}</h3><p className="muted text-[13px] leading-[1.8] mt-4 max-w-lg">{p.description}</p></div>
-  </Link>)}</div><p className="text-xs muted mt-7">Final specifications, availability and certifications are subject to manufacturer confirmation.</p>
- </div></section>
- <section className="section"><div className="wrap grid lg:grid-cols-[.85fr_1.15fr] gap-14 lg:gap-24">
-  <div className="lg:sticky lg:top-36 self-start"><p className="eyebrow mb-7">03 / Sourcing Approach</p><h2 className="display section-title">From Requirement to <em className="editorial-accent">Reliable Coordination.</em></h2><p className="muted mt-7 mb-8">A clear, six-stage sourcing process from technical requirement to communication after order.</p><Link href="/how-we-work" className="btn outline">Explore our process <ArrowUpRight size={16}/></Link></div>
-  <ol className="list-none m-0 p-0">{steps.map(s=><li className="timeline" key={s[0]}><div className="timeline-index">{s[0]}</div><div><p className="text-[11px] font-mono gold tracking-widest mt-1">STEP {s[0]}</p><h3 className="display text-[30px] md:text-[38px] mt-2">{s[1]}</h3><p className="muted mt-3 max-w-[510px]">{s[2]}</p></div></li>)}</ol>
- </div></section>
- <section className="section bg-[#091c30] border-y border-white/10"><div className="wrap"><SectionHead eyebrow="04 / Why AbhiSource" title="Industrial Understanding. Focused Sourcing. Clear Communication."/><div className="grid3">{why.map(x=>{const Icon=x.icon;return <article className="card min-h-[250px]" key={x.title}><Icon size={26} strokeWidth={1.4} className="gold mb-7"/><h3 className="display text-[30px] leading-tight">{x.title}</h3><p className="muted text-sm leading-[1.85] mt-4">{x.body}</p></article>})}</div></div></section>
- <section className="section"><div className="wrap grid lg:grid-cols-2 gap-12 lg:gap-24 items-center"><div className="media-placeholder corner-frame relative min-h-[350px] md:min-h-[490px] flex flex-col justify-between p-10"><span className="eyebrow">05 / Gujarat</span><div><span className="display text-[clamp(58px,8vw,106px)] text-[#E4B77A] opacity-75">Gujarat.</span><p className="text-xs uppercase tracking-[.2em] text-slate-300 mt-4">Industrial manufacturing clusters · India</p></div><p className="text-xs muted font-mono">Industrial photo placeholder · replace with licensed image</p></div><div><p className="eyebrow mb-7">Gujarat Manufacturing Advantage</p><h2 className="display section-title">Closer to the clusters <em className="editorial-accent">that make things.</em></h2><p className="muted mt-7 mb-9">Ahmedabad, Rajkot and Jamnagar form part of Gujarat's established manufacturing ecosystem. We research potential suppliers based on each enquiry.</p>{[['Ahmedabad','Electrical and industrial manufacturing'],['Rajkot','Engineering and industrial components'],['Jamnagar','Brass components and fittings']].map(([a,b])=><div className="grid grid-cols-[115px_1fr] md:grid-cols-[150px_1fr] gap-4 border-t border-white/15 py-5" key={a}><strong className="display text-2xl font-medium">{a}</strong><span className="muted text-sm self-center">{b}</span></div>)}</div></div></section>
- <section className="section bg-[#04101F] border-y border-white/10"><div className="wrap"><SectionHead eyebrow="06 / Two Audiences" title="Two pathways. One focused connection."/><div className="grid md:grid-cols-2 gap-5">
-   <Link href="/gulf-buyers#inquiry" className="card min-h-[360px] md:p-10 flex flex-col justify-between group"><Ship size={33} strokeWidth={1.5} className="gold"/><div><p className="eyebrow mb-5">UAE &amp; Gulf Buyers</p><h3 className="display text-4xl md:text-5xl mb-6">Source industrial products from India with greater clarity.</h3><span className="underline-link">Send Your Requirement <ArrowUpRight size={16}/></span></div></Link>
-   <Link href="/manufacturers#inquiry" className="card min-h-[360px] md:p-10 flex flex-col justify-between group"><Factory size={33} strokeWidth={1.5} className="gold"/><div><p className="eyebrow mb-5">Indian Manufacturers</p><h3 className="display text-4xl md:text-5xl mb-6">Explore business opportunities in the Gulf.</h3><span className="underline-link">Become a Manufacturing Partner <ArrowUpRight size={16}/></span></div></Link>
-  </div></div></section>
- <section className="section bg-[radial-gradient(ellipse_at_50%_130%,#573b264b,transparent_68%)]"><div className="wrap text-center flex flex-col items-center"><p className="eyebrow mb-7">07 / Contact</p><h2 className="display text-[clamp(45px,5.2vw,78px)] max-w-4xl">Let's Build Better <em className="editorial-accent">Sourcing Connections.</em></h2><p className="muted mt-7 max-w-xl">Share your requirement, introduce your manufacturing capabilities or start a conversation.</p><div className="flex flex-wrap justify-center gap-3 mt-9"><Link className="btn" href="/gulf-buyers#inquiry">Send Your Requirement <ArrowRight size={16}/></Link><Link className="btn outline" href="/contact">Contact AbhiSource <ArrowUpRight size={16}/></Link></div></div></section>
- </>}
+
+const faq: { q: string; a: string }[] = [
+  { q: 'Do I pay AbhiSource anything?',
+    a: 'No. You pay the factory rate as quoted by the manufacturer. AbhiSource adds no markup and charges the buyer no fee. We are paid a commission by the manufacturer that wins the order.' },
+  { q: 'Are you a manufacturer?',
+    a: 'No. AbhiSource is a sourcing desk. We source industrial valves and castings from partner manufacturers in India and coordinate the order for you.' },
+  // TODO(owner): confirm this answer matches how you want to handle small orders.
+  { q: 'Do you handle small orders?',
+    a: 'Yes, send them. Whether a factory will quote depends on its minimum order for that item. If we cannot find a suitable factory for a small quantity, we will tell you plainly.' },
+  { q: 'Which documents can I get?',
+    a: 'Test certificates, material test certificates, inspection reports, drawings and other documents as provided by the manufacturer for your order. Mention the documents you need in your RFQ so they can be quoted for.' },
+  { q: 'Do you supply outside Gujarat, or outside India?',
+    a: 'Yes. We coordinate orders for buyers across India. Buyers outside India, including the Gulf, use the same RFQ process; export packing, documents and shipping terms are agreed per order.' },
+];
+
+const faqItems: FaqItem[] = faq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }));
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+
+      {/* 1. Hero */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="container hero__grid">
+          <div>
+            <p className="eyebrow">Valve &amp; Casting Sourcing · Ahmedabad</p>
+            <h1 id="hero-title" className="h1">
+              Factory Rates. <span className="accent">Zero Markup.</span>
+            </h1>
+            <p className="lead hero__sub">
+              Send one RFQ. Get up to 3 verified factory quotes for industrial valves and castings, compared on one page.
+            </p>
+            <div className="btn-row hero__ctas">
+              <Link href="/rfq" className="btn">Send Your RFQ <ArrowRight size={17} strokeWidth={1.5} aria-hidden /></Link>
+              <a href={waLink('Hello AbhiSource, I have a valve / casting requirement.')} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={17} strokeWidth={1.5} aria-hidden /> WhatsApp Us
+              </a>
+            </div>
+            <p className="hero__note">{site.tagline}</p>
+          </div>
+          <div className="hero__visual">
+            <HeroValve />
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Trust strip */}
+      <section className="trust" aria-label="About AbhiSource at a glance">
+        <div className="container">
+          <ul className="trust__list">
+            <li className="trust__item"><BadgeCheck size={20} strokeWidth={1.5} aria-hidden /><span>Udyam Registered: <strong className="mono" style={{ fontSize: 13 }}>{site.udyam}</strong></span></li>
+            <li className="trust__item"><MapPin size={20} strokeWidth={1.5} aria-hidden /><span>Based in <strong>Ahmedabad, Gujarat</strong></span></li>
+            <li className="trust__item"><Wrench size={20} strokeWidth={1.5} aria-hidden /><span><strong>Valves &amp; castings</strong> only</span></li>
+            <li className="trust__item"><IndianRupee size={20} strokeWidth={1.5} aria-hidden /><span>Buyer pays <strong>no fee</strong></span></li>
+          </ul>
+        </div>
+      </section>
+
+      {/* 3. How it works */}
+      <section className="section" aria-labelledby="how-title">
+        <div className="container">
+          <div className="split" style={{ marginBottom: 'clamp(48px, 6vw, 80px)', alignItems: 'end' }}>
+            <div className="reveal">
+              <p className="eyebrow">How it works</p>
+              <h2 id="how-title" className="h2">One RFQ in. <span className="accent">Three quotes out.</span></h2>
+            </div>
+            <p className="lead reveal" data-delay="1">
+              Think of us as your outsourced purchase desk for valves and castings. You send the requirement once; we do the
+              factory search, the follow-up and the comparison.
+            </p>
+          </div>
+          <ol className="steps" role="list">
+            {steps.map(([n, title, text], i) => (
+              <li className="step reveal" data-delay={String(i)} key={n}>
+                <div className="step__num">{n}</div>
+                <h3 className="step__title">{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div style={{ marginTop: 48 }} className="reveal">
+            <Link href="/how-we-work" className="text-link">See the full process <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. What we source */}
+      <section className="section section--alt" aria-labelledby="source-title">
+        <div className="container">
+          <div className="reveal" style={{ marginBottom: 'clamp(40px, 5vw, 64px)' }}>
+            <p className="eyebrow">What we source</p>
+            <h2 id="source-title" className="h2">Valves and castings. <span className="accent">Nothing else.</span></h2>
+          </div>
+          <div className="grid grid--2">
+            <Link href="/products#valves" className="card card--hover source-card reveal">
+              <div className="source-card__art">
+                <ValveGlyph kind="gate" /><ValveGlyph kind="butterfly" /><ValveGlyph kind="ball" />
+              </div>
+              <p className="index">01 · Industrial Valves</p>
+              <h3 className="card__title" style={{ fontSize: 'clamp(30px, 3vw, 40px)', marginTop: 10 }}>Industrial Valves</h3>
+              <p>For process plants, EPC, pipeline and water contractors, sugar mills, dairies, textile processing, chemical and pharma.</p>
+              <ul className="bullets">
+                <li>Gate, globe, ball, butterfly and check valves</li>
+                <li>Knife gate, plug valves and strainers</li>
+                <li>Actuated and control valves</li>
+              </ul>
+              <span className="text-link">View valves <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden /></span>
+            </Link>
+            <Link href="/products#castings" className="card card--hover source-card reveal" data-delay="1">
+              <div className="source-card__art">
+                <ValveGlyph kind="valve-casting" /><ValveGlyph kind="pump-casting" /><ValveGlyph kind="eng-casting" />
+              </div>
+              <p className="index">02 · Engineering Castings</p>
+              <h3 className="card__title" style={{ fontSize: 'clamp(30px, 3vw, 40px)', marginTop: 10 }}>Engineering Castings</h3>
+              <p>Cast to your drawing and grade, from foundries matched to the part, size and quantity.</p>
+              <ul className="bullets">
+                <li>Valve body, bonnet and disc castings</li>
+                <li>Pump casings, impellers and housings</li>
+                <li>Grades such as CI, DI, WCB, LCB, CF8, CF8M</li>
+              </ul>
+              <span className="text-link">View castings <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden /></span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Why AbhiSource */}
+      <section className="section" aria-labelledby="why-title">
+        <div className="container split">
+          <div className="split__sticky reveal">
+            <p className="eyebrow">Why AbhiSource</p>
+            <h2 id="why-title" className="h2">A purchase desk that <span className="accent">works for the buyer.</span></h2>
+            <p className="lead" style={{ marginTop: 20 }}>
+              The factory pays our commission when it wins your order. You get the factory rate and someone on your side
+              to chase the details.
+            </p>
+          </div>
+          <div className="grid grid--2">
+            {why.map(({ icon: Icon, title, text }, i) => (
+              <article className="card reveal" data-delay={String(i % 2)} key={title}>
+                <div className="icon-box"><Icon size={22} strokeWidth={1.5} aria-hidden /></div>
+                <h3 className="card__title">{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Unique service */}
+      <section className="section section--raised" aria-labelledby="replace-title">
+        <div className="container">
+          <article className="card card--feature reveal" style={{ padding: 'clamp(28px, 5vw, 64px)' }}>
+            <div className="split" style={{ alignItems: 'center' }}>
+              <div>
+                <p className="eyebrow">Special service</p>
+                <h2 id="replace-title" className="h2">Indian replacement for <span className="accent">imported or obsolete valves.</span></h2>
+              </div>
+              <div className="stack" style={{ ['--stack' as string]: '22px' }}>
+                <p className="lead">
+                  Send the old valve&apos;s nameplate, datasheet or a few clear photos. We source an Indian-made equivalent
+                  for your evaluation, matched on size, rating, material, end connection and face-to-face where possible.
+                </p>
+                <ul className="bullets">
+                  <li>Useful when an imported brand is slow, costly or discontinued</li>
+                  <li>You review the offered equivalent and its documents before ordering</li>
+                  <li>Same zero-markup model: you pay the factory rate</li>
+                </ul>
+                <div className="btn-row">
+                  <Link href={"/rfq?category=Other&replacement=1"} className="btn"><ScanSearch size={17} strokeWidth={1.5} aria-hidden /> Send old valve details</Link>
+                  <a href={waLink('Hello AbhiSource, I need an Indian replacement for an imported valve. I will share the nameplate photo.')} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+                    <MessageCircle size={17} strokeWidth={1.5} aria-hidden /> Send nameplate photo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 7. Gulf & international buyers */}
+      <section className="section section--tight" aria-labelledby="intl-title" id="international">
+        <div className="container split" style={{ alignItems: 'center' }}>
+          <div className="reveal">
+            <p className="eyebrow">For Gulf &amp; international buyers</p>
+            <h2 id="intl-title" className="h2" style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}>Sourcing valves from India, <span className="accent">from abroad.</span></h2>
+          </div>
+          <div className="reveal stack" data-delay="1" style={{ ['--stack' as string]: '20px' }}>
+            <p>
+              Buyers in the UAE, Saudi Arabia, Oman, Qatar and elsewhere can use the same RFQ: one requirement, up to 3
+              comparable quotes from Indian manufacturers. Export packing, documents and shipping terms are agreed per order.
+            </p>
+            <div className="btn-row">
+              <Link href="/rfq" className="btn btn--ghost"><Globe2 size={17} strokeWidth={1.5} aria-hidden /> Send an international RFQ</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. For manufacturers */}
+      <section className="section section--alt" aria-labelledby="mfr-title">
+        <div className="container split" style={{ alignItems: 'center' }}>
+          <div className="reveal">
+            <p className="eyebrow">For manufacturers</p>
+            <h2 id="mfr-title" className="h2">Serious, complete RFQs. <span className="accent">No sales team needed.</span></h2>
+          </div>
+          <div className="reveal stack" data-delay="1" style={{ ['--stack' as string]: '22px' }}>
+            <p className="lead">
+              Get serious, complete RFQs from real end users. We collect the specification, clarify it, send it to you and
+              handle follow-up. You quote; we do the chasing. Commission is payable only on orders you win, under a simple
+              written agreement.
+            </p>
+            <div className="btn-row">
+              <Link href="/manufacturers" className="btn"><Factory size={17} strokeWidth={1.5} aria-hidden /> Become a Partner Factory</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. FAQ */}
+      <section className="section" aria-labelledby="faq-title">
+        <div className="container split">
+          <div className="split__sticky reveal">
+            <p className="eyebrow">FAQ</p>
+            <h2 id="faq-title" className="h2">Straight <span className="accent">answers.</span></h2>
+            <p className="muted" style={{ marginTop: 20 }}>
+              Anything else? WhatsApp <a className="link" href={waLink()} target="_blank" rel="noopener noreferrer">{site.phone.display}</a>.
+            </p>
+          </div>
+          <div className="reveal" data-delay="1"><Faq items={faqItems} /></div>
+        </div>
+      </section>
+
+      {/* 10. Final CTA */}
+      <CtaBand />
+    </>
+  );
+}

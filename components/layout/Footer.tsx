@@ -1,2 +1,50 @@
-import Link from 'next/link';import {site,nav} from '@/lib/site';import {ArrowUpRight} from 'lucide-react';
-export function Footer(){return <footer className="border-t border-white/15 bg-[#041122] pt-20 pb-8"><div className="wrap"><div className="grid md:grid-cols-[2fr_1fr_1fr] gap-12 pb-16"><div><h2 className="display text-4xl">Connections built on <em className="gold">clarity.</em></h2><p className="muted mt-5 max-w-md">An independent sourcing and coordination initiative connecting industrial requirements with Indian manufacturing capability.</p><p className="text-sm gold mt-7">Ahmedabad · India ↗ Gulf</p></div><div><p className="eyebrow mb-6">Explore</p><div className="grid gap-3">{nav.slice(1,7).map(x=><Link key={x.href} href={x.href} className="text-sm text-slate-300 hover:text-white">{x.label}</Link>)}</div></div><div><p className="eyebrow mb-6">Contact</p><a className="block text-sm mb-3" href={`mailto:${site.email}`}>{site.email}</a><a className="block text-sm mb-3" href={`https://wa.me/${site.wa}`} target="_blank" rel="noopener noreferrer">{site.phone} ↗</a><a className="block text-sm" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight className="inline" size={13}/></a></div></div><div className="line mb-6"/><div className="flex flex-wrap justify-between gap-4 text-xs text-slate-500"><span>© {new Date().getFullYear()} AbhiSource. Independent B2B sourcing coordination.</span><span className="flex flex-wrap gap-3"><Link href="/privacy" className="underline hover:text-white">Privacy Policy</Link><span>Product illustrations are conceptual. Specifications and documentation subject to manufacturer confirmation.</span></span></div></div></footer>}
+import Link from 'next/link';
+import Image from 'next/image';
+import { Mail, MessageCircle, Phone, MapPin, Linkedin, Instagram } from 'lucide-react';
+import { nav, site, waLink } from '@/lib/site';
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="site-footer__grid">
+          <div className="site-footer__brand">
+            <Image src="/logo.svg" alt="AbhiSource" width={280} height={70} />
+            <p className="site-footer__tagline">{site.tagline}</p>
+            <p className="muted small" style={{ marginTop: 14, maxWidth: '42ch' }}>
+              Industrial valve and casting sourcing from partner manufacturers in India. Factory rates, zero markup.
+              AbhiSource is a sourcing desk, not a manufacturer.
+            </p>
+            <p className="mono muted" style={{ marginTop: 18 }}>Udyam: {site.udyam}</p>
+          </div>
+
+          <div>
+            <h2>Quick links</h2>
+            <ul>
+              <li><Link href="/rfq">Send RFQ</Link></li>
+              {nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
+              <li><Link href="/privacy">Privacy Policy</Link></li>
+            </ul>
+          </div>
+
+          <div className="site-footer__contact">
+            <h2>Contact</h2>
+            <ul>
+              <li><a href={waLink()} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} strokeWidth={1.5} aria-hidden />WhatsApp {site.phone.display}</a></li>
+              <li><a href={site.phone.tel}><Phone size={17} strokeWidth={1.5} aria-hidden />{site.phone.display}</a></li>
+              <li><a href={`mailto:${site.email}`}><Mail size={17} strokeWidth={1.5} aria-hidden />{site.email}</a></li>
+              <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} strokeWidth={1.5} aria-hidden />LinkedIn</a></li>
+              <li><a href={site.instagram.url} target="_blank" rel="noopener noreferrer"><Instagram size={17} strokeWidth={1.5} aria-hidden />Instagram {site.instagram.handle}</a></li>
+              <li><span><MapPin size={17} strokeWidth={1.5} aria-hidden />{site.location}</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="site-footer__bottom">
+          <span>© {new Date().getFullYear()} AbhiSource. All rights reserved.</span>
+          <span className="mono">{site.coordinates}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

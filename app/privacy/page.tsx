@@ -1,58 +1,88 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How AbhiSource handles business inquiries, attachments, contact information and its own Gmail API email notifications.',
+  description: 'How AbhiSource handles RFQs, partner applications, attachments and contact details submitted through this website.',
   alternates: { canonical: '/privacy' },
 };
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mb-10">
-    <h2 className="text-2xl md:text-3xl font-semibold mb-4">{title}</h2>
-    <div className="text-slate-300 leading-8 space-y-3">{children}</div>
+const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <section style={{ marginBottom: 44 }}>
+    <h2 className="h3" style={{ marginBottom: 14 }}>{title}</h2>
+    <div className="prose">{children}</div>
   </section>
 );
 
 export default function PrivacyPage() {
-  return <div className="section">
-    <div className="wrap max-w-4xl">
-      <p className="eyebrow mb-5">AbhiSource / Privacy</p>
-      <h1 className="display section-title mb-5">Privacy <em className="editorial-accent">Policy.</em></h1>
-      <p className="text-slate-400 mb-12">Effective 19 October 2026 · Ahmedabad, India</p>
+  const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
+  return (
+    <section className="hero" style={{ paddingBottom: 'var(--section)' }}>
+      <div className="container" style={{ maxWidth: 860, position: 'relative' }}>
+        <p className="eyebrow">Privacy</p>
+        <h1 className="h1--page display">Privacy <span className="accent">Policy.</span></h1>
+        <p className="mono muted" style={{ margin: '20px 0 56px' }}>Updated 20 December 2026 · {site.location}</p>
 
-      <Section title="Who we are">
-        <p>AbhiSource is an independent Ahmedabad-based industrial sourcing and business coordination initiative. This notice explains how information provided through our website is handled. We are not a manufacturer, freight forwarder or certification authority.</p>
-        <p>Contact: <a className="gold underline" href="mailto:abhisource.india@gmail.com">abhisource.india@gmail.com</a>.</p>
-      </Section>
+        <Block title="Who we are">
+          <p>
+            AbhiSource is an industrial valve and casting sourcing desk based in {site.location} (Udyam {site.udyam}).
+            We are not a manufacturer. This notice explains how we handle information you submit through this website.
+          </p>
+          <p>Contact: {mail} · WhatsApp {site.phone.display}.</p>
+        </Block>
 
-      <Section title="Information you submit">
-        <p>When you submit a sourcing requirement, manufacturing partnership application or contact request, we receive the details you enter, including your name, company, country, business email, phone or WhatsApp number, product requirements, quantities, specifications, comments and any optional PDF or image attachment.</p>
-        <p>Please submit only drawings and documents you are authorised to share. We do not ask website visitors to sign in using a Google account.</p>
-      </Section>
+        <Block title="Information you submit">
+          <p>
+            When you send an RFQ, we receive your name, company, optional GSTIN, email, mobile / WhatsApp number, product
+            requirement, quantity, delivery location, project name and any datasheet or drawing you attach.
+          </p>
+          <p>
+            When a manufacturer applies as a partner factory, we receive company and contact details, products, materials,
+            size range, certifications as declared, website and any plant photos or catalogue attached.
+          </p>
+          <p>Please send only documents you are authorised to share. Do not include bank details or passwords.</p>
+        </Block>
 
-      <Section title="How we use your information">
-        <p>We use the submitted information to review and reply to your request, communicate about potential sourcing opportunities, identify relevant manufacturing capabilities and coordinate related inquiries. Where relevant and necessary for the request, product requirements may be shared with prospective manufacturing contacts. We do not sell your personal contact details.</p>
-      </Section>
+        <Block title="How we use it">
+          <p>
+            We use RFQ details to understand your requirement, ask clarifying questions and obtain quotes. To get quotes,
+            we share the technical requirement and attachments with suitable partner manufacturers. We use partner
+            applications to assess whether a manufacturer is a good fit for RFQs we receive.
+          </p>
+          <p>We do not sell your contact details and we do not use them for unrelated marketing.</p>
+        </Block>
 
-      <Section title="Gmail API and Google user data">
-        <p>Our website uses the Gmail API with access granted by AbhiSource to its own email account solely to send incoming website-inquiry notifications to the designated AbhiSource mailbox. The requested OAuth scope is gmail.send. The website does not request visitors' Google account access and does not use the Gmail API to read, modify or delete mailbox messages.</p>
-        <p>OAuth credentials are configured in server-side environment variables and are not intentionally exposed to website visitors. Google processes email notifications as the email service provider. We do not use Google user data obtained through the Gmail API for advertising, resale or training generalised AI models.</p>
-      </Section>
+        <Block title="How it is processed">
+          <p>
+            Form submissions are sent by email from our website server to the AbhiSource mailbox, and a confirmation
+            email is sent to the address you entered. If a private database archive is enabled, a copy of the form
+            fields may also be stored there. Our hosting and email providers process this data on our behalf.
+          </p>
+          <p>
+            The website does not use advertising cookies or third-party tracking scripts. Links to WhatsApp, LinkedIn,
+            Instagram and Google Maps open those services under their own privacy terms.
+          </p>
+        </Block>
 
-      <Section title="Storage, retention and security">
-        <p>Submitted details and attachments are transmitted through the website backend for processing and email notification. Copies can remain in the receiving mailbox and, if a private inquiry archive is separately enabled, in that archive. We retain business-inquiry information for as long as reasonably necessary for follow-up, recordkeeping or applicable legal obligations.</p>
-        <p>We use reasonable technical precautions and limit file types and upload sizes, but no online service can guarantee absolute security. Do not submit financial credentials or sensitive personal records in an RFQ.</p>
-      </Section>
+        <Block title="Retention and security">
+          <p>
+            We keep enquiry information for as long as reasonably needed for follow-up, records and legal obligations. We
+            limit file types and sizes and use reasonable precautions, but no online service can promise absolute
+            security.
+          </p>
+        </Block>
 
-      <Section title="Service providers and your choices">
-        <p>The website uses hosting and email infrastructure to process inquiries. Technical anti-spam and database services may be used when configured. You may request correction or deletion of submitted personal information by emailing <a className="gold underline" href="mailto:abhisource.india@gmail.com">abhisource.india@gmail.com</a>, subject to necessary retention obligations.</p>
-        <p>We may update this notice if website functionality or data-handling practices change. The current version will be posted on this page.</p>
-      </Section>
+        <Block title="Your choices">
+          <p>
+            You can ask us to correct or delete your information by emailing {mail}, subject to records we must keep by
+            law. We may update this notice when the website changes; the current version is always on this page.
+          </p>
+        </Block>
 
-      <div className="border-t border-white/15 pt-8">
-        <Link href="/contact" className="underline-link">Contact AbhiSource ↗</Link>
+        <div className="divider" style={{ margin: '12px 0 28px' }} />
+        <Link href="/about#contact" className="text-link">Contact AbhiSource</Link>
       </div>
-    </div>
-  </div>;
+    </section>
+  );
 }

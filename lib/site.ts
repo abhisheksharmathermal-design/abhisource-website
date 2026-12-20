@@ -1,9 +1,121 @@
-export const site = {name:'AbhiSource',url:process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com',email:'abhisource.india@gmail.com',phone:'+91 9173723986',wa:'919173723986',linkedin:'https://www.linkedin.com/in/abhishek-sharma-ba59b1428',location:'Ahmedabad, Gujarat, India'};
-export const nav=[{href:'/',label:'Home'},{href:'/about',label:'About'},{href:'/products',label:'Products'},{href:'/how-we-work',label:'How We Work'},{href:'/why-abhisource',label:'Why AbhiSource'},{href:'/gulf-buyers',label:'Gulf Buyers'},{href:'/manufacturers',label:'Manufacturers'},{href:'/contact',label:'Contact'}];
-export const products=[
-{slug:'earth-rods',name:'Copper Bonded Earth Rods',number:'01',kind:'rod',description:'Industrial earthing applications with buyer-specific dimensions and manufacturer-supplied specifications.',tags:['Earthing','Copper bonded']},
-{slug:'clamps',name:'Earthing Clamps & Connectors',number:'02',kind:'clamp',description:'Copper and brass earthing accessories sourced against required connection details.',tags:['Connections','Earthing']},
-{slug:'glands',name:'Brass Cable Glands & Accessories',number:'03',kind:'gland',description:'Industrial cable entry components in manufacturer-specific designs and materials.',tags:['Cable entry','Brass']},
-{slug:'lugs',name:'Copper Cable Lugs',number:'04',kind:'lug',description:'Electrical termination and copper connection accessories based on required dimensions.',tags:['Termination','Copper']},
-{slug:'engineering',name:'Engineering Components',number:'05',kind:'gear',description:'Custom industrial components, drawing-based inquiries and capability-matched manufacturers.',tags:['Custom','Drawing based']}];
-export const steps=[['01','Understand Your Requirement','Review specifications, drawings, quantities and expectations.'],['02','Identify Suitable Manufacturers','Research and shortlist relevant Indian manufacturing capabilities and documentation.'],['03','Present Manufacturing Options','Share available product and manufacturer information for buyer evaluation.'],['04','Support Commercial Communication','Coordinate inquiries, samples, quotations, clarifications and negotiations.'],['05','Coordinate After Order','Support updates relating to production, inspections and dispatch arrangements.'],['06','Build Long-Term Relationships','Keep communication organised for repeat requirements and future opportunities.']];
+/**
+ * Single source of truth for AbhiSource contact data, navigation and catalogue.
+ * Change a phone number, email or link here and it updates everywhere:
+ * header, footer, forms, WhatsApp links, JSON-LD, auto-reply emails and OG data.
+ */
+
+export const site = {
+  name: 'AbhiSource',
+  tagline: 'Your outsourced valve purchase desk.',
+  promise: 'Factory rates. Zero markup. Up to 3 verified factory quotes, side by side.',
+  // TODO(owner): set NEXT_PUBLIC_SITE_URL in Hostinger to your live domain, e.g. https://www.yourdomain.com
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
+
+  /** The ONLY phone number on the website. */
+  phone: {
+    display: '+91 91737 23986',
+    tel: 'tel:+919173723986',
+    e164: '+919173723986',
+    schema: '+91-9173723986',
+    wa: '919173723986',
+  },
+  whatsappUrl: 'https://wa.me/919173723986',
+  email: 'abhisource.india@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/abhishek-sharma-ba59b1428',
+  instagram: { handle: '@abhisource', url: 'https://www.instagram.com/abhisource' },
+  location: 'Ahmedabad, Gujarat, India',
+  coordinates: '23.02° N · 72.57° E',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ahmedabad%2C%20Gujarat%2C%20India',
+  udyam: 'UDYAM-RJ-07-0158584',
+  founder: 'Abhishek Sharma',
+} as const;
+
+export function waLink(text?: string) {
+  return text ? `${site.whatsappUrl}?text=${encodeURIComponent(text)}` : site.whatsappUrl;
+}
+
+export const nav = [
+  { href: '/products', label: 'Products' },
+  { href: '/how-we-work', label: 'How We Work' },
+  { href: '/manufacturers', label: 'Partner Factories' },
+  { href: '/about', label: 'About & Contact' },
+] as const;
+
+/** RFQ form categories. Product cards pre-select one of these via /rfq?category=... */
+export const rfqCategories = [
+  'Gate',
+  'Globe',
+  'Ball',
+  'Butterfly',
+  'Check (swing / dual plate)',
+  'Knife Gate',
+  'Plug',
+  'Strainer',
+  'Control/Actuated',
+  'Valve Castings',
+  'Pump Castings',
+  'Engineering Castings',
+  'Other',
+] as const;
+export type RfqCategory = (typeof rfqCategories)[number];
+
+export const materialOptions = ['CI', 'DI', 'WCB', 'CF8', 'CF8M', 'LCB', 'Other'];
+export const pressureOptions = ['PN 10', 'PN 16', 'PN 25', 'PN 40', 'Class 150', 'Class 300', 'Class 600', 'Class 800'];
+export const endOptions = ['Flanged', 'Wafer', 'Lug', 'Butt weld', 'Socket weld', 'Screwed', 'Flangeless'];
+
+export type GlyphKind =
+  | 'gate' | 'globe' | 'ball' | 'butterfly' | 'check' | 'knife' | 'plug' | 'strainer' | 'actuated'
+  | 'valve-casting' | 'pump-casting' | 'eng-casting';
+
+export type CatalogueItem = {
+  slug: string;
+  name: string;
+  glyph: GlyphKind;
+  category: RfqCategory;
+  description: string;
+  tags: string[];
+};
+
+export const valves: CatalogueItem[] = [
+  { slug: 'gate-valves', name: 'Gate Valves', glyph: 'gate', category: 'Gate',
+    description: 'On/off isolation for water, steam, oil and process lines. Rising or non-rising stem, flanged or butt-weld ends, as per your specification.',
+    tags: ['Isolation', 'Full bore'] },
+  { slug: 'globe-valves', name: 'Globe Valves', glyph: 'globe', category: 'Globe',
+    description: 'Throttling and flow regulation where tight shut-off and controllability matter, including steam and utility services.',
+    tags: ['Throttling', 'Steam'] },
+  { slug: 'ball-valves', name: 'Ball Valves', glyph: 'ball', category: 'Ball',
+    description: 'Quarter-turn shut-off in one-, two- and three-piece designs, floating or trunnion mounted, screwed, socket-weld or flanged.',
+    tags: ['Quarter-turn', 'Shut-off'] },
+  { slug: 'butterfly-valves', name: 'Butterfly Valves', glyph: 'butterfly', category: 'Butterfly',
+    description: 'Compact wafer, lug and double-flanged valves for water, HVAC and large-bore process lines. Lever, gear or actuated.',
+    tags: ['Wafer / lug', 'Large bore'] },
+  { slug: 'check-valves', name: 'Check Valves', glyph: 'check', category: 'Check (swing / dual plate)',
+    description: 'Swing, lift and dual-plate non-return valves to protect pumps and lines from reverse flow.',
+    tags: ['Non-return', 'Dual plate'] },
+  { slug: 'knife-gate-valves', name: 'Knife Gate Valves', glyph: 'knife', category: 'Knife Gate',
+    description: 'For slurry, pulp, sugar-mill and effluent service where a sharp gate cuts through solids.',
+    tags: ['Slurry', 'Pulp'] },
+  { slug: 'plug-valves', name: 'Plug Valves', glyph: 'plug', category: 'Plug',
+    description: 'Lubricated and sleeved plug valves for quick shut-off and multi-port diversion.',
+    tags: ['Shut-off', 'Multi-port'] },
+  { slug: 'strainers', name: 'Strainers', glyph: 'strainer', category: 'Strainer',
+    description: 'Y-type, bucket and basket strainers to protect pumps, meters and control valves from debris.',
+    tags: ['Y-type', 'Basket'] },
+  { slug: 'control-actuated-valves', name: 'Actuated & Control Valves', glyph: 'actuated', category: 'Control/Actuated',
+    description: 'Pneumatic and electric actuated ball and butterfly valves, and control valves sized to your process data.',
+    tags: ['Pneumatic', 'Electric'] },
+];
+
+export const castings: CatalogueItem[] = [
+  { slug: 'valve-body-castings', name: 'Valve Body Castings', glyph: 'valve-casting', category: 'Valve Castings',
+    description: 'Bodies, bonnets, discs and wedges cast to your drawing and pattern, rough or machined.',
+    tags: ['To drawing', 'Rough / machined'] },
+  { slug: 'pump-castings', name: 'Pump Castings', glyph: 'pump-casting', category: 'Pump Castings',
+    description: 'Volute casings, impellers, bearing housings and covers for pump manufacturers and maintenance teams.',
+    tags: ['Casings', 'Impellers'] },
+  { slug: 'engineering-castings', name: 'Engineering Castings', glyph: 'eng-casting', category: 'Engineering Castings',
+    description: 'General engineering castings such as brackets, housings and machine parts made to your drawing.',
+    tags: ['Housings', 'Machine parts'] },
+];
+
+export const castingGrades = ['CI', 'DI', 'WCB', 'LCB', 'CF8', 'CF8M'];

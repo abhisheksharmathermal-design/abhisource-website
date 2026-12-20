@@ -1,10 +1,10 @@
-import type {MetadataRoute} from 'next';
-import {site,nav} from '@/lib/site';
-export default function sitemap():MetadataRoute.Sitemap {
-  const paths = [...nav.map(n=>n.href), '/privacy'];
-  return paths.map(path=>({
-    url: `${site.url}${path}`,
-    changeFrequency: 'monthly',
-    priority: path === '/' ? 1 : path === '/privacy' ? 0.4 : 0.7,
-  }));
+import type { MetadataRoute } from 'next';
+import { site } from '@/lib/site';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const pages: [string, number][] = [
+    ['/', 1], ['/rfq', 0.9], ['/products', 0.9], ['/how-we-work', 0.7], ['/manufacturers', 0.7], ['/about', 0.6], ['/privacy', 0.2],
+  ];
+  return pages.map(([path, priority]) => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: 'monthly', priority }));
 }

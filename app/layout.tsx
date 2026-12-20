@@ -1,3 +1,94 @@
-import type {Metadata} from 'next';import './globals.css';import {Header} from '@/components/layout/Header';import {Footer} from '@/components/layout/Footer';import {WhatsApp} from '@/components/layout/WhatsApp';import {site} from '@/lib/site';import {ReduceMotion} from '@/components/layout/ReduceMotion';
-export const metadata:Metadata={metadataBase:new URL(site.url),title:{default:'AbhiSource | Industrial Sourcing from India to the Gulf',template:'%s | AbhiSource'},description:'Ahmedabad-based industrial and electrical product sourcing coordination for UAE and Gulf buyers and Indian manufacturers.',openGraph:{type:'website',siteName:'AbhiSource',title:'AbhiSource | Industrial Sourcing India to Gulf',description:'Industrial sourcing coordination connecting Indian manufacturing capabilities with Gulf requirements.',images:[{url:'/og.png',width:1200,height:630}]},robots:{index:true,follow:true}};
-export default function Layout({children}:{children:React.ReactNode}){const org={'@context':'https://schema.org','@type':'Organization',name:'AbhiSource',url:site.url,email:site.email,telephone:site.phone,address:{'@type':'PostalAddress',addressLocality:'Ahmedabad',addressRegion:'Gujarat',addressCountry:'IN'},sameAs:[site.linkedin],description:'Independent industrial sourcing and coordination initiative.'};return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(org)}}/><a className="sr-only focus:not-sr-only focus:absolute focus:z-[99] focus:bg-white focus:text-black focus:p-4" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/><WhatsApp/><ReduceMotion/></body></html>}
+import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond, Manrope, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { WhatsAppFab } from '@/components/layout/WhatsAppFab';
+import { RevealObserver } from '@/components/ui/RevealObserver';
+import { site } from '@/lib/site';
+
+const display = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const sans = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+
+const description =
+  'AbhiSource is a valve and casting sourcing desk in Ahmedabad, Gujarat. Send one RFQ and get up to 3 verified factory quotes for industrial valves and castings from Indian manufacturers. Factory rates, zero markup.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'AbhiSource | Industrial Valve Suppliers India · Valve Sourcing Gujarat',
+    template: '%s | AbhiSource',
+  },
+  description,
+  applicationName: 'AbhiSource',
+  keywords: ['industrial valve suppliers India', 'valve sourcing Gujarat', 'valve RFQ', 'valve castings Ahmedabad', 'butterfly valve supplier', 'gate valve manufacturer India'],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'AbhiSource',
+    locale: 'en_IN',
+    url: '/',
+    title: 'AbhiSource | Factory rates. Zero markup.',
+    description: site.promise,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'AbhiSource - valve and casting sourcing desk, Ahmedabad' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'AbhiSource | Factory rates. Zero markup.', description: site.promise, images: ['/og.png'] },
+  robots: { index: true, follow: true },
+  // TODO(owner): favicon / app icon needs an emblem-only logo file (see README "What I need from you").
+};
+
+export const viewport: Viewport = { themeColor: '#06162B', width: 'device-width', initialScale: 1 };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#org`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/logo.png`,
+      email: site.email,
+      telephone: site.phone.schema,
+      slogan: site.tagline,
+      founder: { '@type': 'Person', name: site.founder },
+      sameAs: [site.linkedin, site.instagram.url],
+      contactPoint: [{ '@type': 'ContactPoint', telephone: site.phone.schema, email: site.email, contactType: 'sales', areaServed: 'IN' }],
+    },
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${site.url}/#business`,
+      name: site.name,
+      description,
+      url: site.url,
+      image: `${site.url}/og.png`,
+      email: site.email,
+      telephone: site.phone.schema,
+      address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
+      geo: { '@type': 'GeoCoordinates', latitude: 23.02, longitude: 72.57 },
+      areaServed: ['India', 'Middle East'],
+      parentOrganization: { '@id': `${site.url}/#org` },
+      identifier: { '@type': 'PropertyValue', propertyID: 'Udyam Registration Number', value: site.udyam },
+    },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </head>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <WhatsAppFab />
+        <RevealObserver />
+      </body>
+    </html>
+  );
+}
