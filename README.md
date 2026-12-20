@@ -64,9 +64,8 @@ Hostinger: import the GitHub repo as a Node.js app, build command `npm run build
 
 ## Owner TODOs
 
-- Product images for the items that still show a line drawing (butterfly, check, knife gate, plug,
-  strainer, actuated, and the three castings). Save a 4:3 image in `public/images/products/` and set
-  `image:` for that item in `lib/site.ts`. Real photos from partner factories (with permission) are best.
+- Optional: replace the AI-generated product images with real photos from partner factories (with
+  permission). Save a 4:3 image in `public/images/products/` with the same file name.
 - Live domain for `NEXT_PUBLIC_SITE_URL`.
 - SMTP password (Gmail App Password or domain mailbox password).
 - Review FAQ answers, the founder story and the "who pays what" table wording.

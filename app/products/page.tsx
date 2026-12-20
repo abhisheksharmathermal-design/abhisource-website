@@ -73,7 +73,7 @@ export default function ProductsPage() {
           </div>
           <div className="grid grid--3">{castings.map((c, i) => <Item key={c.slug} item={c} i={i} />)}</div>
           <p className="small muted" style={{ marginTop: 32 }}>
-            Images and line drawings are illustrative, not photos of a specific manufacturer's product. No prices or stock are
+            Product images are illustrative, not photos of a specific manufacturer's product. No prices or stock are
             listed: every item is quoted fresh by the manufacturer against your RFQ.
           </p>
         </div>

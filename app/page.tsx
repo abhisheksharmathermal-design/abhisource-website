@@ -133,7 +133,7 @@ export default function HomePage() {
           <div className="grid grid--2">
             <Link href="/products#valves" className="card card--hover source-card reveal">
               <div className="source-card__photos">
-                {valves.filter((v) => v.image).slice(0, 3).map((v) => <ProductMedia key={v.slug} item={v} sizes="(min-width: 640px) 180px, 30vw" />)}
+                {['gate-valves', 'butterfly-valves', 'ball-valves'].map((slug) => valves.find((v) => v.slug === slug)!).map((v) => <ProductMedia key={v.slug} item={v} sizes="(min-width: 640px) 180px, 30vw" />)}
               </div>
               <p className="index">01 · Industrial Valves</p>
               <h3 className="card__title" style={{ fontSize: 'clamp(30px, 3vw, 40px)', marginTop: 10 }}>Industrial Valves</h3>
