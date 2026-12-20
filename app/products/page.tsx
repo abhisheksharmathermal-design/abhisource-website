@@ -7,9 +7,9 @@ import { CtaBand } from '@/components/ui/CtaBand';
 import { valves, castings, castingGrades, type CatalogueItem } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Industrial Valves & Valve Castings · Gate, Butterfly, Ball Valve Supplier',
+  title: 'Industrial Valves & Valve Castings',
   description:
-    'Source gate, globe, ball, butterfly, check, knife gate and plug valves, strainers, actuated valves, and valve, pump and engineering castings from Indian manufacturers via AbhiSource, Ahmedabad.',
+    'Gate, globe, ball, butterfly, check, knife gate and plug valves, strainers and valve castings from partner manufacturers in India. Request a quote per item.',
   alternates: { canonical: '/products' },
 };
 

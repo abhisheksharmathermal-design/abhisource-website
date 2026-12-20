@@ -79,8 +79,19 @@ npm run build      # production build
 npm start          # serve the build (PORT env var respected)
 ```
 
-Hostinger: import the GitHub repo as a Node.js app, build command `npm run build`, start command
-`npm start`, Node 18.18 or newer (20 LTS recommended). Add the environment variables, then redeploy.
+Node 20 or newer (`.nvmrc`). Full Hindi step-by-step for going live is in [`SETUP_HI.md`](./SETUP_HI.md).
+
+- **Hostinger Node.js Web Apps (recommended):** import the GitHub repo, branch `main`, framework Next.js,
+  build `npm run build`, start `npm start`. Set `NEXT_PUBLIC_SITE_URL` and the SMTP variables before the first build.
+- **cPanel "Setup Node.js App" (GoDaddy and similar):** startup file `server.js`, then `npm install`,
+  `npm run build`, restart.
+- **Domain elsewhere (e.g. GoDaddy):** point its nameservers to the host; no code change needed.
+- Without `NEXT_PUBLIC_SITE_URL`, canonical URLs fall back to the Vercel production URL when built on Vercel,
+  otherwise to localhost, so always set it on the live host.
+
+Security: production responses send a Content-Security-Policy (self only), HSTS, Permissions-Policy,
+X-Frame-Options and nosniff (`next.config.ts`). Forms have a honeypot, a minimum fill time and a per-IP limit.
+Uploads: 8 MB per file, 10 MB per submission (`lib/schemas.ts`).
 
 ## Owner TODOs
 

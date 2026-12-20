@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes, randomUUID } from 'crypto';
-import { rfqSchema, partnerSchema, fieldErrors, FILE_RULES, type RfqData, type PartnerData } from '@/lib/schemas';
+import { rfqSchema, partnerSchema, fieldErrors, FILE_RULES, mb, type RfqData, type PartnerData } from '@/lib/schemas';
 import { smtpConfigured, sendLead, sendAutoReply, renderTable, type MailAttachment } from '@/lib/mail';
 import { site } from '@/lib/site';
 import { supabaseAdmin } from '@/lib/supabase';
@@ -49,7 +49,7 @@ async function readFiles(form: FormData, field: string, allowed: string[], maxCo
   for (const file of files) {
     const ext = (file.name.split('.').pop() || '').toLowerCase();
     if (!allowed.includes(ext)) throw new UserError(`"${file.name}" is not an allowed file type (${allowed.join(', ').toUpperCase()}).`);
-    if (file.size > FILE_RULES.maxFileBytes) throw new UserError(`"${file.name}" is larger than 10 MB.`);
+    if (file.size > FILE_RULES.maxFileBytes) throw new UserError(`"${file.name}" is larger than ${mb(FILE_RULES.maxFileBytes)}. Send larger files by email or WhatsApp.`);
     const bytes = new Uint8Array(await file.arrayBuffer());
     if (!magicOk(ext, bytes)) throw new UserError(`"${file.name}" does not look like a valid ${ext.toUpperCase()} file.`);
     out.push({
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
     if (rateLimited(ip)) return json(429, { error: `Too many submissions from your network in the last hour. ${fallbackMsg}` });
 
     const length = Number(req.headers.get('content-length') || 0);
-    if (length > FILE_RULES.maxTotalBytes + 1024 * 1024) return json(413, { error: 'Attachments are too large. Keep the total under 20 MB.' });
+    if (length > FILE_RULES.maxTotalBytes + 1024 * 1024) return json(413, { error: `Attachments are too large. Keep the total under ${mb(FILE_RULES.maxTotalBytes)}, and send larger files by email or WhatsApp.` });
 
     if (!smtpConfigured()) {
       console.error('SMTP is not configured: set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, LEAD_TO_EMAIL');
@@ -110,6 +110,11 @@ export async function POST(req: NextRequest) {
 
     // Honeypot: bots fill the hidden field. Pretend success, send nothing.
     if (typeof fields.websiteTrap === 'string' && fields.websiteTrap.length > 0) {
+      return json(200, { ok: true, reference });
+    }
+    // Filled in under 3 seconds: a script, not a person. Same silent treatment.
+    const elapsed = Number(fields.formElapsedMs);
+    if (Number.isFinite(elapsed) && elapsed > 0 && elapsed < 3000) {
       return json(200, { ok: true, reference });
     }
 
@@ -146,7 +151,7 @@ export async function POST(req: NextRequest) {
       const catalogue = await readFiles(form, 'catalogue', ['pdf', 'jpg', 'jpeg', 'png'], 1);
       const files = [...photos, ...catalogue];
       const total = files.reduce((s, f) => s + f.content.length, 0);
-      if (total > FILE_RULES.maxTotalBytes) return json(413, { error: 'Attachments are too large. Keep the total under 20 MB.' });
+      if (total > FILE_RULES.maxTotalBytes) return json(413, { error: `Attachments are too large. Keep the total under ${mb(FILE_RULES.maxTotalBytes)}, and send larger files by email or WhatsApp.` });
       const rows: [string, string][] = [
         ['Reference', reference], ['Company', d.company], ['Contact person', d.name], ['Email', d.email],
         ['Mobile / WhatsApp', d.phone], ['City', d.city], ['Products', d.products], ['Materials', d.materials],

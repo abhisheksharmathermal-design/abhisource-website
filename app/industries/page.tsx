@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/ui/CtaBand';
 import { industries } from '@/lib/industries';
 
 export const metadata: Metadata = {
-  title: 'Industries · Valves for Sugar, Dairy, Textile, Water and Chemical Plants',
+  title: 'Valves by Industry · Sugar, Dairy, Water',
   description:
     'How AbhiSource sources industrial valves for sugar mills, dairy plants, textile processing units, water supply EPC projects and chemical and pharma plants in India.',
   alternates: { canonical: '/industries' },

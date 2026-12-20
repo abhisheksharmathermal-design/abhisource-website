@@ -8,9 +8,9 @@ import { SourcingPolicy } from '@/components/sections/SourcingPolicy';
 import { rfqTemplate } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'How We Work · Valve Sourcing Process from RFQ to Dispatch',
+  title: 'How We Work · RFQ to Dispatch',
   description:
-    'How AbhiSource sources industrial valves and castings in Gujarat and across India: RFQ, factory matching, up to 3 quotes compared, order follow-up, inspection support and dispatch. Who pays what, explained.',
+    'How AbhiSource sources valves and castings: RFQ, factory matching, up to 3 quotes compared, inspection support and dispatch. Who pays what, explained.',
   alternates: { canonical: '/how-we-work' },
 };
 

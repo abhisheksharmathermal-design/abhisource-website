@@ -592,3 +592,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .qsheet thead th:first-child { background: #faf8f5; }
 .qsheet tr.qsheet__group th { position: static; box-shadow: none; }
 .hero > .container { position: relative; }
+@media (max-width: 767px) { .site-footer { padding-bottom: 96px; } }

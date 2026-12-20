@@ -8,7 +8,7 @@ import { site, waLink, rfqTemplate } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Send a Valve RFQ · Get up to 3 Factory Quotes',
   description:
-    'Send one valve or casting RFQ to AbhiSource, Ahmedabad. We match partner manufacturers in India and send up to 3 factory quotes side by side. Zero markup, no fee for buyers.',
+    'Send one valve or casting RFQ. We match partner manufacturers in India and send up to 3 factory quotes side by side. Zero markup, no fee for buyers.',
   alternates: { canonical: '/rfq' },
 };
 

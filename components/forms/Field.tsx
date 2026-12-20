@@ -1,4 +1,6 @@
-import { cloneElement, isValidElement } from 'react';
+'use client';
+
+import { cloneElement, isValidElement, useEffect, useRef } from 'react';
 
 type FieldProps = {
   name: string;
@@ -37,11 +39,26 @@ export function Field({ name, label, required, hint, error, children }: FieldPro
   );
 }
 
+/**
+ * Spam traps: a hidden field people never fill, and the time spent on the form
+ * (bots submit within a second or two). The server pretends success and sends nothing.
+ */
 export function Honeypot() {
+  const elapsedRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const input = elapsedRef.current;
+    const form = input?.form;
+    if (!input || !form) return;
+    const started = Date.now();
+    const stamp = () => { input.value = String(Date.now() - started); };
+    form.addEventListener('submit', stamp, true);
+    return () => form.removeEventListener('submit', stamp, true);
+  }, []);
   return (
     <div className="trap" aria-hidden>
       <label htmlFor="websiteTrap">Leave this field empty</label>
       <input id="websiteTrap" name="websiteTrap" type="text" tabIndex={-1} autoComplete="off" />
+      <input ref={elapsedRef} type="hidden" name="formElapsedMs" defaultValue="" />
     </div>
   );
 }

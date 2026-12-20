@@ -8,7 +8,7 @@ import { rfqTemplate } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Valve Buyer Guides · Materials and RFQ Writing',
   description:
-    'Plain guides for industrial valve buyers in India: valve body and seat materials (CI, DI, WCB, LCB, CF8, CF8M, EPDM, NBR, PTFE) and how to write a valve RFQ that gets comparable quotes.',
+    'Guides for valve buyers in India: body and seat materials (CI, DI, WCB, CF8M, EPDM, PTFE) and how to write a valve RFQ that gets comparable quotes.',
   alternates: { canonical: '/guides' },
 };
 

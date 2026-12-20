@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { LangHome, type LangContent } from '@/components/i18n/LangHome';
 
 export const metadata: Metadata = {
-  title: { absolute: 'AbhiSource | इंडस्ट्रियल वाल्व सोर्सिंग · फ़ैक्टरी रेट, कोई मार्कअप नहीं' },
+  title: { absolute: 'AbhiSource | वाल्व सोर्सिंग · फ़ैक्टरी रेट, कोई मार्कअप नहीं' },
   description:
     'एक RFQ भेजें, 3 तक वेरिफ़ाइड फ़ैक्टरी कोटेशन एक पेज पर पाएँ। गेट, ग्लोब, बॉल, बटरफ़्लाई, चेक वाल्व और वाल्व कास्टिंग। अहमदाबाद, गुजरात। खरीदार से कोई फ़ीस नहीं।',
   alternates: { canonical: '/hi', languages: { en: '/', hi: '/hi', gu: '/gu', 'x-default': '/' } },

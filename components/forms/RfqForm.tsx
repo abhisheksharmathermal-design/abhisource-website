@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, MessageCircle, Send } from 'lucide-react';
 import { Field, Honeypot, checkFiles } from './Field';
-import { rfqSchema, fieldErrors, FILE_RULES } from '@/lib/schemas';
+import { rfqSchema, fieldErrors, FILE_RULES, mb } from '@/lib/schemas';
 import { rfqCategories, materialOptions, pressureOptions, endOptions, site, waLink } from '@/lib/site';
 
 type Status = 'idle' | 'sending' | 'done';
@@ -182,7 +182,7 @@ export function RfqForm({ initialCategory, replacement }: { initialCategory?: st
 
       <fieldset className="form__group">
         <legend className="form__legend">03 · Documents &amp; notes</legend>
-        <Field name="attachment" label="Datasheet / drawing" error={e.attachment} hint="PDF, JPG, PNG, DWG or XLSX · max 10 MB">
+        <Field name="attachment" label="Datasheet / drawing" error={e.attachment} hint={`PDF, JPG, PNG, DWG or XLSX · max ${mb(FILE_RULES.maxFileBytes)}. Larger drawings: email ${site.email}`}>
           <input className="file-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.dwg,.xlsx" />
         </Field>
         <Field name="message" label="Message" error={e.message}>

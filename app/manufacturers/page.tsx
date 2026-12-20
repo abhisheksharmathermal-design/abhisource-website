@@ -5,9 +5,9 @@ import { PartnerForm } from '@/components/forms/PartnerForm';
 import { VerifiedChecklist } from '@/components/sections/VerifiedChecklist';
 
 export const metadata: Metadata = {
-  title: 'Partner Factories · Valve & Casting Manufacturers in India',
+  title: 'Partner Factories · Valve Makers in India',
   description:
-    'Valve and casting manufacturers in Gujarat and across India: get complete RFQs from real end users through AbhiSource. No sales team needed. Commission only on orders you win.',
+    'Valve and casting manufacturers in India: get complete RFQs from real end users through AbhiSource. No sales team needed. Commission only on orders you win.',
   alternates: { canonical: '/manufacturers' },
 };
 

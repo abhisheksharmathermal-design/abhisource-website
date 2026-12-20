@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Send } from 'lucide-react';
 import { Field, Honeypot, checkFiles } from './Field';
-import { partnerSchema, fieldErrors, FILE_RULES } from '@/lib/schemas';
+import { partnerSchema, fieldErrors, FILE_RULES, mb } from '@/lib/schemas';
 import { site, waLink } from '@/lib/site';
 
 export function PartnerForm() {
@@ -36,7 +36,7 @@ export function PartnerForm() {
     const cErr = checkFiles(catalogue, ['pdf', 'jpg', 'jpeg', 'png'], FILE_RULES.maxFileBytes);
     if (cErr) errs.catalogue = cErr;
     const total = [...photos, ...catalogue].reduce((s, f) => s + f.size, 0);
-    if (total > FILE_RULES.maxTotalBytes) errs.photos = 'All files together must be under 20 MB.';
+    if (total > FILE_RULES.maxTotalBytes) errs.photos = `All files together must be under ${mb(FILE_RULES.maxTotalBytes)}. Send the rest by email.`;
 
     setErrors(errs);
     if (Object.keys(errs).length) { setFormError('Please check the highlighted fields.'); focusFirst(errs); return; }
@@ -112,10 +112,10 @@ export function PartnerForm() {
       <fieldset className="form__group">
         <legend className="form__legend">03 · Photos &amp; catalogue</legend>
         <div className="form__row">
-          <Field name="photos" label="Plant photos" error={e.photos} hint={`Up to ${FILE_RULES.maxPhotos} JPG / PNG / PDF, max 10 MB each`}>
+          <Field name="photos" label="Plant photos" error={e.photos} hint={`Up to ${FILE_RULES.maxPhotos} JPG / PNG / PDF, max ${mb(FILE_RULES.maxTotalBytes)} for all files together`}>
             <input className="file-input" type="file" multiple accept=".jpg,.jpeg,.png,.pdf" />
           </Field>
-          <Field name="catalogue" label="Catalogue" error={e.catalogue} hint="PDF, JPG or PNG, max 10 MB">
+          <Field name="catalogue" label="Catalogue" error={e.catalogue} hint={`PDF, JPG or PNG, max ${mb(FILE_RULES.maxFileBytes)}`}>
             <input className="file-input" type="file" accept=".pdf,.jpg,.jpeg,.png" />
           </Field>
         </div>

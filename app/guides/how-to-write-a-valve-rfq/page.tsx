@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/ui/CtaBand';
 import { rfqTemplate } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'How to Write a Valve RFQ · Checklist and Example',
+  title: 'How to Write a Valve RFQ · Checklist',
   description:
     'The ten details valve manufacturers need to quote, a worked RFQ example, and common gaps that delay quotes. Free Excel RFQ template from AbhiSource.',
   alternates: { canonical: '/guides/how-to-write-a-valve-rfq' },

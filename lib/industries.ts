@@ -20,9 +20,9 @@ export const industries: Industry[] = [
     slug: 'sugar-mills',
     name: 'Sugar mills & distilleries',
     short: 'Juice, syrup, molasses, steam and cooling water lines, plus off-season replacement work.',
-    metaTitle: 'Valves for Sugar Mills & Distilleries · Sourcing from Indian Factories',
+    metaTitle: 'Valves for Sugar Mills & Distilleries',
     metaDescription:
-      'Gate, globe, knife gate, butterfly and check valves for sugar mill juice, molasses, steam and water lines. Send one RFQ and get up to 3 factory quotes. Zero markup.',
+      'Gate, globe, knife gate, butterfly and check valves for sugar mill juice, molasses, steam and water lines. One RFQ, up to 3 factory quotes. Zero markup.',
     intro:
       'Sugar plants run a mix of slurry, juice, steam and water services, and much valve replacement is planned for the off-season shutdown. One RFQ with the full valve list lets us get comparable quotes before the season starts.',
     lines: [
@@ -49,9 +49,9 @@ export const industries: Industry[] = [
     slug: 'dairy',
     name: 'Dairy & food processing',
     short: 'Utility lines for steam, chilled water and CIP, and hygienic valves where a partner factory makes them.',
-    metaTitle: 'Valves for Dairy & Food Plants · Steam, Utility and Hygienic Lines',
+    metaTitle: 'Valves for Dairy & Food Processing Plants',
     metaDescription:
-      'Valves for dairy and food processing plants: steam, chilled water, CIP and utility lines, and hygienic valves where a partner factory makes the type you need. One RFQ, up to 3 quotes.',
+      'Valves for dairy and food plants: steam, chilled water, CIP and utility lines, and hygienic valves where a partner factory makes them. One RFQ, up to 3 quotes.',
     intro:
       'Dairy and food plants combine ordinary utility services with hygienic product lines. We source utility valves from partner factories, and for hygienic or sanitary valves we first confirm that a partner factory makes the exact type you need before asking for quotes.',
     lines: [
@@ -78,9 +78,9 @@ export const industries: Industry[] = [
     slug: 'textile-processing',
     name: 'Textile processing',
     short: 'Steam, thermic fluid, hot water, dosing and effluent lines in dyeing and processing houses.',
-    metaTitle: 'Valves for Textile Processing & Dyeing Units · Steam and Thermic Fluid',
+    metaTitle: 'Valves for Textile Processing & Dyeing Units',
     metaDescription:
-      'Valves for textile dyeing and processing units: steam, thermic fluid, hot water, chemical dosing and effluent treatment lines. Send one RFQ, get up to 3 Indian factory quotes.',
+      'Valves for textile dyeing and processing units: steam, thermic fluid, hot water, dosing and effluent lines. One RFQ, up to 3 factory quotes.',
     intro:
       'Dyeing and processing houses run on steam and thermic fluid, with chemical dosing and effluent treatment alongside. Getting the trim, seat and gland design right for each service matters more than the body alone.',
     lines: [
@@ -106,9 +106,9 @@ export const industries: Industry[] = [
     slug: 'water-epc',
     name: 'Water supply & EPC contractors',
     short: 'Sluice, butterfly, non-return and other valves for water supply, sewerage and pumping schemes.',
-    metaTitle: 'Valves for Water Supply & EPC Projects · Sluice, Butterfly, Check Valves',
+    metaTitle: 'Valves for Water Supply & EPC Projects',
     metaDescription:
-      'Sluice valves, butterfly valves and non-return valves for water supply, sewerage and pumping projects. EPC contractors: send the BOQ once, get up to 3 Indian factory quotes. Zero markup.',
+      'Sluice, butterfly and non-return valves for water supply, sewerage and pumping projects. EPC contractors: send the BOQ once, get up to 3 factory quotes.',
     intro:
       'Water supply and sewerage projects usually come with a BOQ, a consultant specification and third-party inspection. Send the BOQ once; we get comparable quotes against the same specification so you can price the tender or the order.',
     lines: [
@@ -135,9 +135,9 @@ export const industries: Industry[] = [
     slug: 'chemical-pharma',
     name: 'Chemical & pharma',
     short: 'Corrosive services, solvents and utilities, with material certificates usually required.',
-    metaTitle: 'Valves for Chemical & Pharma Plants · CF8M, PTFE Seats, MTC',
+    metaTitle: 'Valves for Chemical & Pharma Plants',
     metaDescription:
-      'Ball, plug, globe and check valves in CF8 / CF8M with PTFE seats for chemical and pharma plants. Material test certificates as provided by the manufacturer. One RFQ, up to 3 factory quotes.',
+      'CF8 / CF8M ball, plug, globe and check valves with PTFE seats for chemical and pharma plants, with material certificates. One RFQ, up to 3 quotes.',
     intro:
       'Chemical and pharma buyers usually specify stainless bodies, PTFE seats and full material traceability. We put those requirements into the RFQ up front, so the quotes you compare already include the documents you need.',
     lines: [

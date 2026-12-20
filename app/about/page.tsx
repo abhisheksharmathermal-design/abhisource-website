@@ -6,9 +6,9 @@ import { PageHero } from '@/components/ui/PageHero';
 import { site, waLink } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'About & Contact · Valve Sourcing Desk in Ahmedabad, Gujarat',
+  title: 'About & Contact · Ahmedabad Sourcing Desk',
   description:
-    'AbhiSource is an industrial valve and casting sourcing desk in Ahmedabad, Gujarat, founded by Abhishek Sharma. Contact by WhatsApp +91 91737 23986 or email abhisource.india@gmail.com.',
+    'AbhiSource is an industrial valve and casting sourcing desk in Ahmedabad, Gujarat, founded by Abhishek Sharma. WhatsApp +91 91737 23986.',
   alternates: { canonical: '/about' },
 };
 

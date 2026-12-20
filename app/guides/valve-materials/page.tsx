@@ -4,9 +4,9 @@ import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 
 export const metadata: Metadata = {
-  title: 'Valve Body and Seat Materials Guide · CI, DI, WCB, LCB, CF8, CF8M',
+  title: 'Valve Materials Guide · CI, DI, WCB, CF8M',
   description:
-    'A plain guide to industrial valve materials: cast iron, ductile iron, WCB, LCB, CF8 and CF8M bodies, and EPDM, NBR, PTFE and metal seats. Where each is commonly used and what to state in an RFQ.',
+    'Plain guide to valve materials: CI, DI, WCB, LCB, CF8 and CF8M bodies, and EPDM, NBR, PTFE and metal seats. Where each is used and what to put in an RFQ.',
   alternates: { canonical: '/guides/valve-materials' },
 };
 

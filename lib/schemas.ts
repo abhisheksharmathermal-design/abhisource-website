@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { rfqCategories } from './site';
 
+// No runtime code generation: keeps the strict Content-Security-Policy (no eval) clean.
+z.config({ jitless: true });
+
 const req = (label: string, min = 2, max = 160) =>
   z.string(`${label} is required`).trim().min(min, `${label} is required`).max(max, `${label} is too long`);
 const opt = (max = 160) => z.string().trim().max(max, 'Too long').optional().default('');
@@ -50,8 +53,8 @@ export type RfqData = z.infer<typeof rfqSchema>;
 export type PartnerData = z.infer<typeof partnerSchema>;
 
 export const FILE_RULES = {
-  maxFileBytes: 10 * 1024 * 1024,
-  maxTotalBytes: 20 * 1024 * 1024,
+  maxFileBytes: 8 * 1024 * 1024,
+  maxTotalBytes: 10 * 1024 * 1024,
   rfqExtensions: ['pdf', 'jpg', 'jpeg', 'png', 'dwg', 'xlsx'],
   partnerExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
   maxPhotos: 5,
@@ -66,3 +69,6 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return out;
 }
+
+/** Human label for a byte limit, e.g. 8 MB. */
+export const mb = (bytes: number) => `${Math.round(bytes / (1024 * 1024))} MB`;

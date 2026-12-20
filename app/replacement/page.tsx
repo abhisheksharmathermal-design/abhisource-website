@@ -6,9 +6,9 @@ import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { waLink, site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Indian Replacement for Imported or Obsolete Valves',
+  title: 'Indian Replacement for Imported Valves',
   description:
-    'Send the nameplate photo or datasheet of an imported or discontinued valve. AbhiSource sources an Indian-made equivalent from partner manufacturers for your evaluation, at the factory rate.',
+    'Send the nameplate or datasheet of an imported or discontinued valve. We source an Indian-made equivalent for your evaluation, at the factory rate.',
   alternates: { canonical: '/replacement' },
 };
 

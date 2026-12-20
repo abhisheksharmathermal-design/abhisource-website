@@ -12,9 +12,9 @@ import { BuyerResources } from '@/components/sections/BuyerResources';
 import { site, waLink, valves, castings, languages } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'AbhiSource | Industrial Valve Suppliers India · Valve Sourcing Gujarat' },
+  title: { absolute: 'AbhiSource | Industrial Valve Sourcing, Gujarat' },
   description:
-    'Send one valve RFQ, get up to 3 verified factory quotes side by side. Gate, globe, ball, butterfly and check valves plus valve castings from Indian manufacturers. Ahmedabad, Gujarat. Zero markup.',
+    'Send one valve RFQ and get up to 3 verified factory quotes side by side. Valves and castings from Indian manufacturers. Ahmedabad, Gujarat. Zero markup.',
   alternates: { canonical: '/', languages: { en: '/', hi: '/hi', gu: '/gu', 'x-default': '/' } },
 };
 

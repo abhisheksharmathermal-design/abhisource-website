@@ -3,9 +3,9 @@ import { LangHome, type LangContent } from '@/components/i18n/LangHome';
 
 // TODO(owner): have a native Gujarati speaker review this page before promoting it.
 export const metadata: Metadata = {
-  title: { absolute: 'AbhiSource | ઇન્ડસ્ટ્રિયલ વાલ્વ સોર્સિંગ · ફેક્ટરી રેટ, કોઈ માર્કઅપ નહીં' },
+  title: { absolute: 'AbhiSource | વાલ્વ સોર્સિંગ · ફેક્ટરી રેટ, કોઈ માર્કઅપ નહીં' },
   description:
-    'એક RFQ મોકલો, 3 સુધી વેરિફાઇડ ફેક્ટરી ક્વોટેશન એક જ પેજ પર મેળવો. ગેટ, ગ્લોબ, બોલ, બટરફ્લાય, ચેક વાલ્વ અને વાલ્વ કાસ્ટિંગ. અમદાવાદ, ગુજરાત. ખરીદનાર પાસેથી કોઈ ફી નહીં.',
+    'એક RFQ મોકલો, 3 સુધી વેરિફાઇડ ફેક્ટરી ક્વોટેશન એક પેજ પર મેળવો. વાલ્વ અને વાલ્વ કાસ્ટિંગ. અમદાવાદ, ગુજરાત. ખરીદનાર પાસેથી કોઈ ફી નહીં.',
   alternates: { canonical: '/gu', languages: { en: '/', hi: '/hi', gu: '/gu', 'x-default': '/' } },
   openGraph: { locale: 'gu_IN' },
 };

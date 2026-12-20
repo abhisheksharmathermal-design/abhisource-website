@@ -7,9 +7,9 @@ import { SourcingPolicy } from '@/components/sections/SourcingPolicy';
 import { rfqTemplate } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Sample Quote Comparison · 3 Factory Valve Quotes Side by Side',
+  title: 'Sample Quote Comparison · 3 Factory Quotes',
   description:
-    'See how AbhiSource lays out up to 3 factory quotes for one valve RFQ: price basis, GST, freight, delivery, payment terms, documents and deviations on one page. Illustrative sample.',
+    'How AbhiSource lays out up to 3 factory quotes for one valve RFQ: price basis, GST, freight, delivery, documents and deviations on one page. Sample.',
   alternates: { canonical: '/sample-quote' },
 };
 
