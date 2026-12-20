@@ -83,7 +83,7 @@ export default function AboutPage() {
               <div><dt>LinkedIn</dt><dd><a href={site.linkedin} target="_blank" rel="noopener noreferrer">{site.founder}</a></dd></div>
               <div><dt>Instagram</dt><dd><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">{site.instagram.handle}</a></dd></div>
               <div><dt>Location</dt><dd>{site.location}</dd></div>
-              <div><dt>Udyam</dt><dd className="mono" style={{ fontSize: 14 }}>{site.udyam}</dd></div>
+              <div><dt>Udyam</dt><dd><span className="mono" style={{ fontSize: 14 }}>{site.udyam}</span><br /><span className="small muted">{site.udyamNote}</span></dd></div>
             </dl>
             <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="map-pin" style={{ display: 'block', marginTop: 28 }} aria-label="Open Ahmedabad, Gujarat, India in Google Maps">
               <svg viewBox="0 0 400 300" fill="none" aria-hidden>

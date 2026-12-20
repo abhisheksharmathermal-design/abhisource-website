@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { randomUUID } from 'crypto';
-import { createClient } from '@supabase/supabase-js';
+import { randomBytes, randomUUID } from 'crypto';
 import { rfqSchema, partnerSchema, fieldErrors, FILE_RULES, type RfqData, type PartnerData } from '@/lib/schemas';
 import { smtpConfigured, sendLead, sendAutoReply, renderTable, type MailAttachment } from '@/lib/mail';
 import { site } from '@/lib/site';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -65,16 +65,17 @@ const json = (status: number, body: Record<string, unknown>) => NextResponse.jso
 const fallbackMsg = `Please send your details by WhatsApp on ${site.phone.display} or email ${site.email}.`;
 
 /* ---------- optional Supabase archive ---------- */
-async function archive(reference: string, kind: 'rfq' | 'partner', data: RfqData | PartnerData, fileNames: string[]) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return;
+/** Stores the inquiry. Returns true when it was saved, so the buyer can track it on /rfq/status. */
+async function archive(reference: string, kind: 'rfq' | 'partner', data: RfqData | PartnerData, fileNames: string[]): Promise<boolean> {
+  const supabase = supabaseAdmin();
+  if (!supabase) return false;
   try {
-    const supabase = createClient(url, key, { auth: { persistSession: false } });
     const { websiteTrap: _trap, ...payload } = data;
     void _trap;
     const { error } = await supabase.from('inquiries').insert({
-      id: reference,
+      id: randomUUID(),
+      reference,
+      status: 'received',
       kind: kind === 'rfq' ? 'buyer' : 'manufacturer',
       contact_name: data.name,
       contact_email: data.email,
@@ -82,14 +83,16 @@ async function archive(reference: string, kind: 'rfq' | 'partner', data: RfqData
       payload: { ...payload, attachments: fileNames },
       attachment_path: null,
     });
-    if (error) console.error('Supabase archive failed', reference, error.message);
+    if (error) { console.error('Supabase archive failed', reference, error.message); return false; }
+    return true;
   } catch (e) {
     console.error('Supabase archive exception', reference, e instanceof Error ? e.message : e);
+    return false;
   }
 }
 
 export async function POST(req: NextRequest) {
-  const reference = randomUUID().slice(0, 8).toUpperCase();
+  const reference = randomBytes(4).toString('hex').toUpperCase();
   try {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
     if (rateLimited(ip)) return json(429, { error: `Too many submissions from your network in the last hour. ${fallbackMsg}` });
@@ -129,10 +132,10 @@ export async function POST(req: NextRequest) {
         subject: `RFQ ${reference} | ${d.category} | ${d.quantity} | ${d.company} | ${d.city}`.replace(/[\r\n]/g, ' ').slice(0, 180),
         replyTo: d.email, text, html, attachments: files,
       });
-      await sendAutoReply({ to: d.email, name: d.name, kind: 'rfq', reference, summary })
+      const tracking = await archive(reference, 'rfq', d, files.map((f) => f.filename));
+      await sendAutoReply({ to: d.email, name: d.name, kind: 'rfq', reference, summary, tracking })
         .catch((e) => console.error('Auto-reply failed', reference, e instanceof Error ? e.message : e));
-      await archive(reference, 'rfq', d, files.map((f) => f.filename));
-      return json(201, { ok: true, reference });
+      return json(201, { ok: true, reference, tracking });
     }
 
     if (fields.kind === 'partner') {

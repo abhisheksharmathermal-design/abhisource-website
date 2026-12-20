@@ -59,7 +59,7 @@ export async function sendLead(opts: {
   return info.messageId;
 }
 
-export async function sendAutoReply(opts: { to: string; name: string; kind: 'rfq' | 'partner'; reference: string; summary?: string }) {
+export async function sendAutoReply(opts: { to: string; name: string; kind: 'rfq' | 'partner'; reference: string; summary?: string; tracking?: boolean }) {
   const first = opts.name.split(' ')[0] || opts.name;
   const isRfq = opts.kind === 'rfq';
   const subject = isRfq
@@ -74,6 +74,9 @@ export async function sendAutoReply(opts: { to: string; name: string; kind: 'rfq
         'If you have a datasheet, drawing or photo you did not attach, simply reply to this email with it.',
         '',
         'As a buyer you pay the factory rate. AbhiSource adds no markup and charges you no fee.',
+        ...(opts.tracking
+          ? ['', `You can check the status of this RFQ at ${site.url}/rfq/status with reference ${opts.reference} and this email address.`]
+          : []),
       ]
     : [
         `Dear ${first},`,

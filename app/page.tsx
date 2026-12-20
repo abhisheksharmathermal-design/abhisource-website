@@ -8,13 +8,14 @@ import { HeroValve } from '@/components/ui/HeroValve';
 import { ProductMedia } from '@/components/ui/ProductMedia';
 import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { CtaBand } from '@/components/ui/CtaBand';
-import { site, waLink, valves, castings } from '@/lib/site';
+import { BuyerResources } from '@/components/sections/BuyerResources';
+import { site, waLink, valves, castings, languages } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'AbhiSource | Industrial Valve Suppliers India · Valve Sourcing Gujarat' },
   description:
     'Send one valve RFQ, get up to 3 verified factory quotes side by side. Gate, globe, ball, butterfly and check valves plus valve castings from Indian manufacturers. Ahmedabad, Gujarat. Zero markup.',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', hi: '/hi', gu: '/gu', 'x-default': '/' } },
 };
 
 const steps = [
@@ -34,6 +35,8 @@ const why = [
 const faq: { q: string; a: string }[] = [
   { q: 'Do I pay AbhiSource anything?',
     a: 'No. You pay the factory rate as quoted by the manufacturer. AbhiSource adds no markup and charges the buyer no fee. We are paid a commission by the manufacturer that wins the order.' },
+  { q: 'Do you favour the factory that pays more commission?',
+    a: 'No. Commission terms can differ between partner factories, which is exactly why we do not pick the factory for you. Every quote is shown to you as the factory sent it, without changing price or terms, and we point out the differences. The choice is always yours.' },
   { q: 'Are you a manufacturer?',
     a: 'No. AbhiSource is a sourcing desk. We source industrial valves and castings from partner manufacturers in India and coordinate the order for you.' },
   // TODO(owner): confirm this answer matches how you want to handle small orders.
@@ -76,6 +79,11 @@ export default function HomePage() {
               </a>
             </div>
             <p className="hero__note">{site.tagline}</p>
+            <nav className="lang-switch" aria-label="Language" style={{ marginTop: 20 }}>
+              {languages.filter((l) => l.href !== '/').map((l) => (
+                <Link key={l.href} href={l.href} hrefLang={l.lang} lang={l.lang}>{l.label}</Link>
+              ))}
+            </nav>
           </div>
           <div className="hero__visual">
             <HeroValve />
@@ -87,7 +95,7 @@ export default function HomePage() {
       <section className="trust" aria-label="About AbhiSource at a glance">
         <div className="container">
           <ul className="trust__list">
-            <li className="trust__item"><BadgeCheck size={20} strokeWidth={1.5} aria-hidden /><span>Udyam Registered: <strong className="mono" style={{ fontSize: 13 }}>{site.udyam}</strong></span></li>
+            <li className="trust__item"><BadgeCheck size={20} strokeWidth={1.5} aria-hidden /><span>Udyam Registered: <strong className="mono" style={{ fontSize: 13 }}>{site.udyam}</strong><span className="trust__note">Registered in Rajasthan · operations from Ahmedabad</span></span></li>
             <li className="trust__item"><MapPin size={20} strokeWidth={1.5} aria-hidden /><span>Based in <strong>Ahmedabad, Gujarat</strong></span></li>
             <li className="trust__item"><Wrench size={20} strokeWidth={1.5} aria-hidden /><span><strong>Valves &amp; castings</strong> only</span></li>
             <li className="trust__item"><IndianRupee size={20} strokeWidth={1.5} aria-hidden /><span>Buyer pays <strong>no fee</strong></span></li>
@@ -118,7 +126,10 @@ export default function HomePage() {
             ))}
           </ol>
           <div style={{ marginTop: 48 }} className="reveal">
-            <Link href="/how-we-work" className="text-link">See the full process <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
+            <div className="btn-row" style={{ gap: 28 }}>
+              <Link href="/how-we-work" className="text-link">See the full process <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
+              <Link href="/sample-quote" className="text-link">See a sample quote comparison <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
+            </div>
           </div>
         </div>
       </section>
@@ -173,6 +184,10 @@ export default function HomePage() {
               The factory pays our commission when it wins your order. You get the factory rate and someone on your side
               to chase the details.
             </p>
+            <div className="stack" style={{ ['--stack' as string]: '10px', marginTop: 24 }}>
+              <Link href="/how-we-work#verified" className="text-link">What &ldquo;verified factory&rdquo; means <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
+              <Link href="/how-we-work#sourcing-policy" className="text-link">Our neutral sourcing policy <ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link>
+            </div>
           </div>
           <div className="grid grid--2">
             {why.map(({ icon: Icon, title, text }, i) => (
@@ -206,7 +221,7 @@ export default function HomePage() {
                   <li>Same zero-markup model: you pay the factory rate</li>
                 </ul>
                 <div className="btn-row">
-                  <Link href={"/rfq?category=Other&replacement=1"} className="btn"><ScanSearch size={17} strokeWidth={1.5} aria-hidden /> Send old valve details</Link>
+                  <Link href="/replacement" className="btn"><ScanSearch size={17} strokeWidth={1.5} aria-hidden /> How replacement works</Link>
                   <a href={waLink('Hello AbhiSource, I need an Indian replacement for an imported valve. I will share the nameplate photo.')} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
                     <MessageCircle size={17} strokeWidth={1.5} aria-hidden /> Send nameplate photo
                   </a>
@@ -256,8 +271,35 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Sample comparison preview + buyer resources */}
+      <section className="section" aria-labelledby="res-title">
+        <div className="container">
+          <div className="split" style={{ marginBottom: 'clamp(40px, 5vw, 64px)', alignItems: 'center' }}>
+            <div className="reveal">
+              <p className="eyebrow">Before you send an RFQ</p>
+              <h2 id="res-title" className="h2">See what you get <span className="accent">back.</span></h2>
+              <p className="lead" style={{ marginTop: 20 }}>
+                Quotes are lined up on one page, with deviations from your RFQ flagged. Prices in the sample are hidden;
+                every value is illustrative.
+              </p>
+              <div className="btn-row" style={{ marginTop: 28 }}>
+                <Link href="/sample-quote" className="btn btn--ghost">Open the sample comparison <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden /></Link>
+              </div>
+            </div>
+            <div className="qpreview reveal" data-delay="1" aria-hidden="true">
+              <div className="qpreview__row qpreview__row--head"><span>Sample</span><span>Factory A</span><span>Factory B</span><span>Factory C</span></div>
+              <div className="qpreview__row"><span>Price / unit</span><span className="masked">₹ ●●●●</span><span className="masked">₹ ●●●●</span><span className="masked">₹ ●●●●</span></div>
+              <div className="qpreview__row"><span>Freight</span><span>Extra</span><span>Extra</span><span>Included</span></div>
+              <div className="qpreview__row"><span>Delivery</span><span>4–5 wks</span><span>3 wks</span><span>6 wks</span></div>
+              <div className="qpreview__row"><span>Documents</span><span>MTC 3.1</span><span>Test only</span><span>MTC 3.1</span></div>
+            </div>
+          </div>
+          <BuyerResources exclude="/sample-quote" />
+        </div>
+      </section>
+
       {/* 9. FAQ */}
-      <section className="section" aria-labelledby="faq-title">
+      <section className="section section--alt" aria-labelledby="faq-title">
         <div className="container split">
           <div className="split__sticky reveal">
             <p className="eyebrow">FAQ</p>

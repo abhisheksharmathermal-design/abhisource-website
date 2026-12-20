@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
 import { Mail, MessageCircle, Phone, MapPin, Linkedin, Instagram } from 'lucide-react';
-import { nav, site, waLink } from '@/lib/site';
+import { nav, site, waLink, resources, rfqTemplate, languages } from '@/lib/site';
 
 export function Footer() {
   return (
@@ -16,6 +16,7 @@ export function Footer() {
               AbhiSource is a sourcing desk, not a manufacturer.
             </p>
             <p className="mono muted" style={{ marginTop: 18 }}>Udyam: {site.udyam}</p>
+            <p className="small muted" style={{ marginTop: 4 }}>{site.udyamNote}</p>
           </div>
 
           <div>
@@ -24,6 +25,19 @@ export function Footer() {
               <li><Link href="/rfq">Send RFQ</Link></li>
               {nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
               <li><Link href="/privacy">Privacy Policy</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Buyer resources</h2>
+            <ul>
+              {resources.map((r) => <li key={r.href}><Link href={r.href}>{r.label}</Link></li>)}
+              <li><a href={rfqTemplate.href} download>{rfqTemplate.label}</a></li>
+              <li><Link href="/guides">All guides</Link></li>
+            </ul>
+            <h2 style={{ marginTop: 28 }}>Language</h2>
+            <ul className="site-footer__langs">
+              {languages.map((l) => <li key={l.href}><Link href={l.href} hrefLang={l.lang} lang={l.lang}>{l.label}</Link></li>)}
             </ul>
           </div>
 

@@ -65,8 +65,9 @@ Gmail के लिए वैल्यू:
    | `SMTP_PASS` | स्टेप 1 से |
    | `LEAD_TO_EMAIL` | `abhisource.india@gmail.com` |
 
-   ऐच्छिक (optional), अगर Supabase में भी लीड सेव करनी है:
-   `SUPABASE_URL` और `SUPABASE_SERVICE_ROLE_KEY`। ये न हों तो भी ईमेल पूरी तरह काम करेगा।
+   ऐच्छिक (optional), अगर Supabase में भी लीड सेव करनी है और खरीदार को RFQ ट्रैकिंग (`/rfq/status`) देनी है:
+   `SUPABASE_URL` और `SUPABASE_SERVICE_ROLE_KEY`। ये न हों तो भी ईमेल पूरी तरह काम करेगा,
+   बस ट्रैकिंग पेज खरीदार को "WhatsApp पर रेफ़रेंस भेजें" लिखा दिखाएगा।
 
 5. **Save** करें।
 6. **Redeploy** (या Rebuild) दबाएँ। Variable बदलने के बाद redeploy ज़रूरी है,
@@ -107,7 +108,26 @@ Build सेटिंग (अगर पूछे): Build command `npm run build`
 
 ---
 
+## RFQ ट्रैकिंग (Supabase) चालू करना और स्टेटस बदलना
+
+1. Supabase में प्रोजेक्ट खोलें → **SQL Editor** → `supabase/schema.sql` फ़ाइल का पूरा टेक्स्ट पेस्ट करके **Run** करें।
+   (पुरानी टेबल हो तब भी दोबारा चलाना सुरक्षित है; यह `reference`, `status`, `status_note`, `updated_at` कॉलम जोड़ देगा।)
+2. Hostinger में `SUPABASE_URL` और `SUPABASE_SERVICE_ROLE_KEY` डालें और Redeploy करें।
+3. अब हर नई RFQ टेबल में `status = received` के साथ सेव होगी, और खरीदार को ईमेल में ट्रैकिंग लिंक जाएगा।
+4. स्टेटस बदलने के लिए: **Table Editor → inquiries** → `reference` से लाइन ढूँढें → `status` कॉलम में इनमें से एक लिखें:
+   `received`, `clarifying`, `sent_to_factories`, `quotes_shared`, `ordered`, `inspection`, `dispatched`, `closed`।
+   `status_note` में छोटा नोट लिख सकते हैं (जैसे "Comparison 22 Dec को ईमेल किया")। यह खरीदार को जैसा लिखा है वैसा ही दिखेगा।
+
+---
+
+## RFQ Excel टेम्पलेट बदलना
+
+फ़ाइल: `public/downloads/AbhiSource-Valve-RFQ-Template.xlsx`। कॉलम बदलने हों तो `scripts/make-rfq-template.py`
+में बदलाव करें और `python3 scripts/make-rfq-template.py` चलाएँ (openpyxl चाहिए), फिर commit करें।
+
+---
+
 ## संपर्क जानकारी कहाँ बदलें
 
-फ़ोन नंबर, ईमेल, LinkedIn, Instagram, Udyam नंबर, सब कुछ एक ही फ़ाइल में है: `lib/site.ts`।
+फ़ोन नंबर, ईमेल, LinkedIn, Instagram, Udyam नंबर, फ़ैक्टरी वेरिफ़िकेशन की चार जाँचें और सोर्सिंग पॉलिसी, सब कुछ एक ही फ़ाइल में है: `lib/site.ts`।
 वहाँ बदलें, GitHub पर commit करें, Hostinger अपने-आप (या Redeploy से) नई वेबसाइट बना देगा।

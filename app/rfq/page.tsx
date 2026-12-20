@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { Mail, MessageCircle, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { Mail, MessageCircle, Phone, Download } from 'lucide-react';
 import { RfqForm, RfqFormFromParams } from '@/components/forms/RfqForm';
-import { site, waLink } from '@/lib/site';
+import { site, waLink, rfqTemplate } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Send a Valve RFQ · Get up to 3 Factory Quotes',
@@ -28,6 +29,16 @@ export default function RfqPage() {
             <li>A datasheet, drawing or nameplate photo gets the fastest, most accurate quotes.</li>
             <li>We aim to reply within 24 working hours.</li>
           </ul>
+          <div className="card" style={{ marginTop: 28, padding: 22 }}>
+            <p style={{ margin: 0 }}><strong style={{ color: 'var(--text-strong)' }}>Many line items?</strong> Fill in our Excel template and attach it below.</p>
+            <div className="btn-row" style={{ marginTop: 14 }}>
+              <a href={rfqTemplate.href} download className="btn btn--ghost btn--sm"><Download size={15} strokeWidth={1.5} aria-hidden /> {rfqTemplate.label}</a>
+            </div>
+            <p className="small muted" style={{ marginTop: 12, marginBottom: 0 }}>
+              Old imported valve? See <Link className="link" href="/replacement">replacement sourcing</Link>. Already sent an RFQ?{' '}
+              <Link className="link" href="/rfq/status">Track it</Link>.
+            </p>
+          </div>
           <dl className="kv" style={{ marginTop: 36 }}>
             <div><dt>WhatsApp</dt><dd><a href={waLink()} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><MessageCircle size={16} strokeWidth={1.5} aria-hidden />{site.phone.display}</a></dd></div>
             <div><dt>Phone</dt><dd><a href={site.phone.tel} style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><Phone size={16} strokeWidth={1.5} aria-hidden />{site.phone.display}</a></dd></div>

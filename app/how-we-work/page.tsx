@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
-import { FileText, Factory } from 'lucide-react';
+import Link from 'next/link';
+import { FileText, Factory, Download, ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
+import { VerifiedChecklist } from '@/components/sections/VerifiedChecklist';
+import { SourcingPolicy } from '@/components/sections/SourcingPolicy';
+import { rfqTemplate } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'How We Work · Valve Sourcing Process from RFQ to Dispatch',
@@ -90,6 +94,23 @@ export default function HowWeWorkPage() {
               <ul className="bullets" style={{ marginTop: 16 }}>{factorySends.map((b) => <li key={b}>{b}</li>)}</ul>
             </article>
           </div>
+          <div className="btn-row reveal" style={{ marginTop: 36 }}>
+            <a href={rfqTemplate.href} download className="btn btn--ghost"><Download size={17} strokeWidth={1.5} aria-hidden /> {rfqTemplate.label}</a>
+            <Link href="/sample-quote" className="btn btn--ghost">See a sample quote comparison <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="verified-title" id="verified">
+        <div className="container">
+          <div className="split reveal" style={{ marginBottom: 44, alignItems: 'end' }}>
+            <div>
+              <p className="eyebrow">Partner factories</p>
+              <h2 id="verified-title" className="h2">What <span className="accent">&ldquo;verified&rdquo;</span> means here.</h2>
+            </div>
+            <p className="lead">Before a factory receives RFQs through AbhiSource, we complete four checks.</p>
+          </div>
+          <VerifiedChecklist />
         </div>
       </section>
 
@@ -119,6 +140,19 @@ export default function HowWeWorkPage() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="policy-title">
+        <div className="container split" style={{ alignItems: 'center' }}>
+          <div className="reveal">
+            <p className="eyebrow">Commission and neutrality</p>
+            <h2 id="policy-title" className="h2">The factory pays us. <span className="accent">You still choose.</span></h2>
+            <p className="lead" style={{ marginTop: 20 }}>
+              A fair question to ask any sourcing agent. Here is how we keep the comparison honest.
+            </p>
+          </div>
+          <div className="reveal" data-delay="1"><SourcingPolicy /></div>
         </div>
       </section>
 

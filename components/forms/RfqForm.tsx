@@ -17,6 +17,7 @@ export function RfqForm({ initialCategory, replacement }: { initialCategory?: st
   const [formError, setFormError] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [reference, setReference] = useState('');
+  const [tracking, setTracking] = useState(false);
   const [country, setCountry] = useState('India');
 
   const category = rfqCategories.includes(initialCategory as (typeof rfqCategories)[number]) ? initialCategory : '';
@@ -62,6 +63,7 @@ export function RfqForm({ initialCategory, replacement }: { initialCategory?: st
         return;
       }
       setReference(data.reference || '');
+      setTracking(Boolean(data.tracking));
       setStatus('done');
       requestAnimationFrame(() => {
         doneRef.current?.focus();
@@ -105,6 +107,11 @@ export function RfqForm({ initialCategory, replacement }: { initialCategory?: st
         </h2>
         <p className="lead" style={{ marginTop: 12 }}>We&apos;ll review your RFQ and reply by email or WhatsApp.</p>
         {reference && <p className="mono muted" style={{ marginTop: 16 }}>Reference: {reference}</p>}
+        {tracking && reference && (
+          <p className="muted" style={{ marginTop: 12 }}>
+            Keep this reference. You can <Link className="link" href="/rfq/status">track your RFQ</Link> with it and your email address.
+          </p>
+        )}
         <p className="muted" style={{ marginTop: 16 }}>
           A confirmation has been sent to your email. Forgot a datasheet? Reply to that email, or send it on WhatsApp{' '}
           <a className="link" href={waLink(`Datasheet for RFQ ${reference}`)} target="_blank" rel="noopener noreferrer">{site.phone.display}</a>.

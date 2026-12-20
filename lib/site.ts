@@ -27,6 +27,7 @@ export const site = {
   coordinates: '23.02° N · 72.57° E',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ahmedabad%2C%20Gujarat%2C%20India',
   udyam: 'UDYAM-RJ-07-0158584',
+  udyamNote: 'Udyam registered in Rajasthan; operations from Ahmedabad, Gujarat',
   founder: 'Abhishek Sharma',
 } as const;
 
@@ -36,10 +37,55 @@ export function waLink(text?: string) {
 
 export const nav = [
   { href: '/products', label: 'Products' },
+  { href: '/industries', label: 'Industries' },
+  { href: '/replacement', label: 'Replacement' },
   { href: '/how-we-work', label: 'How We Work' },
   { href: '/manufacturers', label: 'Partner Factories' },
   { href: '/about', label: 'About & Contact' },
 ] as const;
+
+/** Buyer resources, shown in the footer, mobile menu and resource blocks. */
+export const resources = [
+  { href: '/sample-quote', label: 'Sample quote comparison' },
+  { href: '/guides/valve-materials', label: 'Valve material guide' },
+  { href: '/guides/how-to-write-a-valve-rfq', label: 'How to write a valve RFQ' },
+  { href: '/rfq/status', label: 'Track your RFQ' },
+] as const;
+
+export const rfqTemplate = {
+  href: '/downloads/AbhiSource-Valve-RFQ-Template.xlsx',
+  label: 'Valve RFQ template (Excel)',
+};
+
+export const languages = [
+  { href: '/', label: 'English', short: 'EN', lang: 'en' },
+  { href: '/hi', label: 'हिंदी', short: 'हिं', lang: 'hi' },
+  { href: '/gu', label: 'ગુજરાતી', short: 'ગુ', lang: 'gu' },
+] as const;
+
+/**
+ * What AbhiSource checks before a factory becomes a partner ("verified").
+ * Owner-confirmed list (Dec 2026). Only list checks that are actually done.
+ */
+export const verificationChecks = [
+  { title: 'GST and company registration', text: 'We confirm the GSTIN is active and the company registration details match the business we are dealing with.' },
+  { title: 'Plant visit or video walk-through', text: 'We see the plant, either in person or on a live video call, before sending RFQs to it.' },
+  { title: 'Testing facility', text: 'We check what testing the factory can do in-house, such as hydrostatic shell and seat tests.' },
+  { title: 'Products and catalogue', text: 'We review the products it actually makes, its catalogue and sample test certificates from past supplies.' },
+];
+
+/**
+ * Sourcing policy on commission and neutrality. Owner-confirmed (Dec 2026):
+ * commission rates can differ by factory; quotes are passed on unchanged; the buyer chooses.
+ */
+export const sourcingPolicy = {
+  title: 'Our sourcing policy',
+  points: [
+    'Every quote is shown to you as the factory sent it. We do not change prices or terms.',
+    'We point out differences in price, delivery, material, documents and deviations, so you can compare like with like.',
+    'Commission terms can differ from one partner factory to another. That is why the choice of factory is always yours, not ours.',
+  ],
+};
 
 /** RFQ form categories. Product cards pre-select one of these via /rfq?category=... */
 export const rfqCategories = [

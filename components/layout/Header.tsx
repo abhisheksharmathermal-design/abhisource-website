@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
-import { nav, site, waLink } from '@/lib/site';
+import { nav, site, waLink, languages } from '@/lib/site';
 import { Logo } from '@/components/ui/Logo';
 
 export function Header() {
@@ -69,6 +69,15 @@ export function Header() {
               <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden />
             </Link>
           ))}
+          <Link href="/rfq/status" className="mobile-nav__link">
+            Track your RFQ
+            <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden />
+          </Link>
+          <div className="mobile-nav__langs" aria-label="Language">
+            {languages.map((l) => (
+              <Link key={l.href} href={l.href} hrefLang={l.lang} lang={l.lang} aria-current={pathname === l.href ? 'page' : undefined}>{l.label}</Link>
+            ))}
+          </div>
           <div className="mobile-nav__foot">
             <Link href="/rfq" className="btn btn--block">Send Your RFQ</Link>
             <a href={waLink()} className="btn btn--ghost btn--block" target="_blank" rel="noopener noreferrer">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ClipboardList, Handshake, PhoneForwarded, Target } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { PartnerForm } from '@/components/forms/PartnerForm';
+import { VerifiedChecklist } from '@/components/sections/VerifiedChecklist';
 
 export const metadata: Metadata = {
   title: 'Partner Factories · Valve & Casting Manufacturers in India',
@@ -41,6 +42,22 @@ export default function ManufacturersPage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="onboard-title" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="split reveal" style={{ marginBottom: 44, alignItems: 'end' }}>
+            <div>
+              <p className="eyebrow">Onboarding</p>
+              <h2 id="onboard-title" className="h2">Four checks <span className="accent">before the first RFQ.</span></h2>
+            </div>
+            <p className="lead">
+              Buyers see partner factories described as verified, so we complete these checks with every factory first. Quotes
+              you send are shown to the buyer as you sent them; the buyer chooses.
+            </p>
+          </div>
+          <VerifiedChecklist />
+        </div>
+      </section>
+
       <section className="section section--alt" id="apply" aria-labelledby="apply-title">
         <div className="container split">
           <div className="split__sticky reveal">
@@ -51,6 +68,7 @@ export default function ManufacturersPage() {
               <li>Valve manufacturers and foundries only</li>
               <li>List only certifications you currently hold</li>
               <li>Plant photos and a catalogue help us match RFQs correctly</li>
+              <li>We will arrange a plant visit or video walk-through as part of the checks</li>
             </ul>
           </div>
           <PartnerForm />

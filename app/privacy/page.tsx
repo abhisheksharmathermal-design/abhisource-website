@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
         <Block title="Who we are">
           <p>
-            AbhiSource is an industrial valve and casting sourcing desk based in {site.location} (Udyam {site.udyam}).
+            AbhiSource is an industrial valve and casting sourcing desk operating from {site.location} (Udyam {site.udyam}, registered in Rajasthan).
             We are not a manufacturer. This notice explains how we handle information you submit through this website.
           </p>
           <p>Contact: {mail} · WhatsApp {site.phone.display}.</p>
@@ -57,7 +57,8 @@ export default function PrivacyPage() {
           <p>
             Form submissions are sent by email from our website server to the AbhiSource mailbox, and a confirmation
             email is sent to the address you entered. If a private database archive is enabled, a copy of the form
-            fields may also be stored there. Our hosting and email providers process this data on our behalf.
+            fields may also be stored there, with a reference number and status so that you can track your RFQ. The
+            status page shows it only to someone who enters both the reference and the email address used for the RFQ. Our hosting and email providers process this data on our behalf.
           </p>
           <p>
             The website does not use advertising cookies or third-party tracking scripts. Links to WhatsApp, LinkedIn,
