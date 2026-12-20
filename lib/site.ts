@@ -4,20 +4,12 @@
  * header, footer, forms, WhatsApp links, JSON-LD, auto-reply emails and OG data.
  */
 
-function siteUrl() {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return (/^https?:\/\//.test(explicit) ? explicit : `https://${explicit}`).replace(/\/+$/, '');
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
-  return 'http://localhost:3000';
-}
-
 export const site = {
   name: 'AbhiSource',
   tagline: 'Your outsourced valve purchase desk.',
   promise: 'Factory rates. Zero markup. Up to 3 verified factory quotes, side by side.',
-  // Set NEXT_PUBLIC_SITE_URL on the host to the live domain, e.g. https://www.yourdomain.com (see SETUP_HI.md).
-  url: siteUrl(),
+  // Set NEXT_PUBLIC_SITE_URL on the host to the live domain, e.g. https://www.abhisource.com.
+  url: process.env.SITE_URL_RESOLVED || 'http://localhost:3000', // worked out in next.config.ts
 
   /** The ONLY phone number on the website. */
   phone: {

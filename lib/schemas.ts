@@ -53,8 +53,9 @@ export type RfqData = z.infer<typeof rfqSchema>;
 export type PartnerData = z.infer<typeof partnerSchema>;
 
 export const FILE_RULES = {
-  maxFileBytes: 8 * 1024 * 1024,
-  maxTotalBytes: 10 * 1024 * 1024,
+  // Set per host in next.config.ts (smaller on serverless hosts such as Netlify).
+  maxFileBytes: (Number(process.env.UPLOAD_MAX_FILE_MB) || 8) * 1024 * 1024,
+  maxTotalBytes: (Number(process.env.UPLOAD_MAX_TOTAL_MB) || 10) * 1024 * 1024,
   rfqExtensions: ['pdf', 'jpg', 'jpeg', 'png', 'dwg', 'xlsx'],
   partnerExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
   maxPhotos: 5,

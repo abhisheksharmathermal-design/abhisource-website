@@ -1,5 +1,28 @@
 import type { NextConfig } from 'next';
 
+/**
+ * Live address of the site, worked out once at build time and baked into every page.
+ * 1. NEXT_PUBLIC_SITE_URL, if set (recommended: the custom domain, e.g. https://www.abhisource.com)
+ * 2. On Netlify: URL, the site's main address (the custom domain once it is added there)
+ * 3. On Vercel: the production URL
+ */
+function resolveSiteUrl() {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+    || (process.env.NETLIFY === 'true' ? process.env.URL : '')
+    || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+    || 'http://localhost:3000';
+  return (/^https?:\/\//.test(raw) ? raw : `https://${raw}`).replace(/\/+$/, '');
+}
+
+/**
+ * Upload limits in MB. Serverless hosts cap the request body (about 6 MB on Netlify, 4.5 MB on Vercel,
+ * and attachments grow when encoded), so the defaults there are smaller. Override with
+ * NEXT_PUBLIC_MAX_FILE_MB / NEXT_PUBLIC_MAX_TOTAL_MB if the host allows more.
+ */
+const serverless = process.env.NETLIFY === 'true' || Boolean(process.env.VERCEL);
+const maxFileMb = Number(process.env.NEXT_PUBLIC_MAX_FILE_MB) || (serverless ? 4 : 8);
+const maxTotalMb = Number(process.env.NEXT_PUBLIC_MAX_TOTAL_MB) || (serverless ? 4 : 10);
+
 // Only our own files are loaded. Inline scripts/styles are needed by Next.js on static pages.
 const csp = [
   "default-src 'self'",
@@ -16,6 +39,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: {
+    SITE_URL_RESOLVED: resolveSiteUrl(),
+    UPLOAD_MAX_FILE_MB: String(maxFileMb),
+    UPLOAD_MAX_TOTAL_MB: String(Math.max(maxTotalMb, maxFileMb)),
+  },
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'] },
   // Old URLs from the previous site go to the closest new page.

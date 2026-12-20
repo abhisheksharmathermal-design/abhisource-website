@@ -1,5 +1,9 @@
 # AbhiSource वेबसाइट को लाइव करना: Hostinger पर पूरी गाइड (हिंदी)
 
+> **Domain और email GoDaddy से, वेबसाइट Netlify (free) पर** चलानी है? तो यह फ़ाइल नहीं,
+> [`SETUP_NETLIFY_GODADDY_HI.md`](./SETUP_NETLIFY_GODADDY_HI.md) देखें। यह फ़ाइल Hostinger hosting के लिए है;
+> इसके ईमेल (Gmail App Password), RFQ ट्रैकिंग और Excel template वाले हिस्से दोनों तरीकों में काम आते हैं।
+
 यह गाइड शुरू से आख़िर तक बताती है: hosting plan चुनना, domain जोड़ना (Hostinger या GoDaddy का),
 GitHub से वेबसाइट deploy करना, ईमेल फ़ॉर्म चालू करना, SSL, Google में दर्ज करना और बाद में बदलाव करना।
 

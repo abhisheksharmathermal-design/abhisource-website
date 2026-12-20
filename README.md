@@ -79,19 +79,24 @@ npm run build      # production build
 npm start          # serve the build (PORT env var respected)
 ```
 
-Node 20 or newer (`.nvmrc`). Full Hindi step-by-step for going live is in [`SETUP_HI.md`](./SETUP_HI.md).
+Node 20 or newer (`.nvmrc`). Hindi go-live guides: [`SETUP_NETLIFY_GODADDY_HI.md`](./SETUP_NETLIFY_GODADDY_HI.md)
+(GoDaddy domain + email, Netlify hosting) and [`SETUP_HI.md`](./SETUP_HI.md) (Hostinger).
+
+- **Netlify (free plan):** import the repo; `netlify.toml` sets the build. Netlify adds its Next.js runtime
+  automatically. Keep DNS at the registrar and point `@` (A) and `www` (CNAME) to Netlify.
 
 - **Hostinger Node.js Web Apps (recommended):** import the GitHub repo, branch `main`, framework Next.js,
   build `npm run build`, start `npm start`. Set `NEXT_PUBLIC_SITE_URL` and the SMTP variables before the first build.
 - **cPanel "Setup Node.js App" (GoDaddy and similar):** startup file `server.js`, then `npm install`,
   `npm run build`, restart.
 - **Domain elsewhere (e.g. GoDaddy):** point its nameservers to the host; no code change needed.
-- Without `NEXT_PUBLIC_SITE_URL`, canonical URLs fall back to the Vercel production URL when built on Vercel,
-  otherwise to localhost, so always set it on the live host.
+- The live address is resolved at build time in `next.config.ts`: `NEXT_PUBLIC_SITE_URL`, else Netlify's `URL`,
+  else the Vercel production URL, else localhost. Set `NEXT_PUBLIC_SITE_URL` once the custom domain is live.
 
 Security: production responses send a Content-Security-Policy (self only), HSTS, Permissions-Policy,
 X-Frame-Options and nosniff (`next.config.ts`). Forms have a honeypot, a minimum fill time and a per-IP limit.
-Uploads: 8 MB per file, 10 MB per submission (`lib/schemas.ts`).
+Uploads: 8 MB per file and 10 MB per submission on Node hosts; 4 MB on Netlify/Vercel, whose functions cap the
+request body. Override with `NEXT_PUBLIC_MAX_FILE_MB` / `NEXT_PUBLIC_MAX_TOTAL_MB` (`next.config.ts`).
 
 ## Owner TODOs
 
