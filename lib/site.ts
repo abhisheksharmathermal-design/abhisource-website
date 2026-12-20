@@ -25,7 +25,6 @@ export const site = {
   instagram: { handle: '@abhisource', url: 'https://www.instagram.com/abhisource' },
   location: 'Ahmedabad, Gujarat, India',
   coordinates: '23.02° N · 72.57° E',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ahmedabad%2C%20Gujarat%2C%20India',
   udyam: 'UDYAM-RJ-07-0158584',
   udyamNote: 'Udyam registered in Rajasthan; operations from Ahmedabad, Gujarat',
   founder: 'Abhishek Sharma',

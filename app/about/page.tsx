@@ -85,22 +85,6 @@ export default function AboutPage() {
               <div><dt>Location</dt><dd>{site.location}</dd></div>
               <div><dt>Udyam</dt><dd><span className="mono" style={{ fontSize: 14 }}>{site.udyam}</span><br /><span className="small muted">{site.udyamNote}</span></dd></div>
             </dl>
-            <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="map-pin" style={{ display: 'block', marginTop: 28 }} aria-label="Open Ahmedabad, Gujarat, India in Google Maps">
-              <svg viewBox="0 0 400 300" fill="none" aria-hidden>
-                <defs>
-                  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="rgba(185,197,210,.08)" /></pattern>
-                </defs>
-                <rect width="400" height="300" fill="url(#grid)" />
-                <path d="M0 150H400M200 0V300" stroke="rgba(197,139,82,.35)" strokeDasharray="3 6" />
-                <circle cx="200" cy="150" r="46" stroke="rgba(197,139,82,.25)" />
-                <circle cx="200" cy="150" r="20" stroke="rgba(197,139,82,.5)" />
-                <path d="M200 110c-14 0-24 10-24 23 0 18 24 39 24 39s24-21 24-39c0-13-10-23-24-23z" fill="#C58B52" />
-                <circle cx="200" cy="133" r="8" fill="#06162B" />
-                <text x="200" y="215" textAnchor="middle" fill="#FFFFFF" style={{ font: '500 15px var(--sans)' }}>Ahmedabad, Gujarat, India</text>
-                <text x="200" y="238" textAnchor="middle" fill="#B9C5D2" style={{ font: '500 11px var(--mono)', letterSpacing: '.14em' }}>{site.coordinates}</text>
-                <text x="384" y="284" textAnchor="end" fill="#E4B77A" style={{ font: '500 11px var(--mono)', letterSpacing: '.1em' }}>OPEN IN MAPS</text>
-              </svg>
-            </a>
           </div>
         </div>
       </section>

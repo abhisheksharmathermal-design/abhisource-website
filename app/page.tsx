@@ -4,7 +4,7 @@ import {
   ArrowRight, ArrowUpRight, MessageCircle, BadgeCheck, MapPin, Wrench, IndianRupee,
   Scale, UserRound, ClipboardCheck, ScanSearch, Globe2, Factory,
 } from 'lucide-react';
-import { HeroValve } from '@/components/ui/HeroValve';
+import { GlobeLoader } from '@/components/globe/GlobeLoader';
 import { ProductMedia } from '@/components/ui/ProductMedia';
 import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { CtaBand } from '@/components/ui/CtaBand';
@@ -65,12 +65,13 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero__grid">
           <div>
-            <p className="eyebrow">Valve &amp; Casting Sourcing · Ahmedabad</p>
+            <p className="eyebrow">Industrial Valve &amp; Casting Sourcing · Ahmedabad, India</p>
             <h1 id="hero-title" className="h1">
-              Factory Rates. <span className="accent">Zero Markup.</span>
+              Your outsourced <span className="accent">valve purchase desk.</span>
             </h1>
             <p className="lead hero__sub">
-              Send one RFQ. Get up to 3 verified factory quotes for industrial valves and castings, compared on one page.
+              Send one RFQ. We return up to 3 verified factory quotes for industrial valves and castings,
+              compared side by side. You pay the factory rate, with zero markup.
             </p>
             <div className="btn-row hero__ctas">
               <Link href="/rfq" className="btn">Send Your RFQ <ArrowRight size={17} strokeWidth={1.5} aria-hidden /></Link>
@@ -78,7 +79,12 @@ export default function HomePage() {
                 <MessageCircle size={17} strokeWidth={1.5} aria-hidden /> WhatsApp Us
               </a>
             </div>
-            <p className="hero__note">{site.tagline}</p>
+            <ul className="hero__points" aria-label="What you get">
+              <li>Factory rate</li>
+              <li>Zero markup</li>
+              <li>Up to 3 quotes</li>
+              <li>One point of contact</li>
+            </ul>
             <nav className="lang-switch" aria-label="Language" style={{ marginTop: 20 }}>
               {languages.filter((l) => l.href !== '/').map((l) => (
                 <Link key={l.href} href={l.href} hrefLang={l.lang} lang={l.lang}>{l.label}</Link>
@@ -86,7 +92,10 @@ export default function HomePage() {
             </nav>
           </div>
           <div className="hero__visual">
-            <HeroValve />
+            <div className="hero-globe">
+              <GlobeLoader />
+            </div>
+            <p className="globe-caption">Ahmedabad, India to the Gulf · indicative sourcing links, not live shipments</p>
           </div>
         </div>
       </section>
