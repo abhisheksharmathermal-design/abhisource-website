@@ -18,7 +18,7 @@ function Item({ item, i }: { item: CatalogueItem; i: number }) {
   return (
     <article className="card card--hover product reveal" data-delay={String(i % 3)} id={item.slug}>
       <ProductMedia item={item} />
-      <h3 className="card__title">{item.name}</h3>
+      <h3 className="card__title"><Link className="link" href={`/products/${item.slug}`}>{item.name}</Link></h3>
       <p>{item.description}</p>
       <div className="tags">{item.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
       <Link href={`/rfq?category=${encodeURIComponent(item.category)}`} className="btn btn--ghost btn--sm" aria-label={`Request a quote for ${item.name}`}>
