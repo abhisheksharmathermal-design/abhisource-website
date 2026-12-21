@@ -5,6 +5,7 @@ import { ProductMedia } from '@/components/ui/ProductMedia';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { valves, castings, castingGrades, type CatalogueItem } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Industrial Valves & Valve Castings',
@@ -30,6 +31,7 @@ function Item({ item, i }: { item: CatalogueItem; i: number }) {
 export default function ProductsPage() {
   return (
     <>
+      <Breadcrumbs trail={[['Products', '/products']]} />
       <PageHero
         eyebrow="Products"
         title={<>Industrial valves <span className="accent">&amp; castings.</span></>}

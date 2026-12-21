@@ -4,6 +4,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { RfqForm } from '@/components/forms/RfqForm';
 import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { waLink, site } from '@/lib/site';
+import { Breadcrumbs, JsonLd } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Indian Replacement for Imported Valves',
@@ -34,16 +35,26 @@ const matchOn = [
   ['Operation', 'Lever, gear, or actuator mounting'],
 ];
 
-const faq: FaqItem[] = [
-  { q: 'Will the Indian valve be an exact copy?', a: <p>No. It will be an equivalent made to a standard, matched on the points above. Where something differs, such as face-to-face length or a material grade, the offer will say so and you decide whether it is acceptable.</p> },
-  { q: 'What if no equivalent exists?', a: <p>Some imported valves are special designs with no direct Indian equivalent. If we cannot find a suitable partner factory for it, we will tell you plainly instead of offering something that does not fit.</p> },
-  { q: 'Do I pay for this service?', a: <p>No. As with every RFQ, you pay the factory rate as quoted and AbhiSource adds no markup. We are paid by the manufacturer that wins the order.</p> },
-  { q: 'Can I send it on WhatsApp?', a: <p>Yes. Send the nameplate photo and details to {site.phone.display} on WhatsApp, or use the form on this page.</p> },
+const faqText: { q: string; a: string }[] = [
+  { q: 'Will the Indian valve be an exact copy?', a: 'No. It will be an equivalent made to a standard, matched on the points above. Where something differs, such as face-to-face length or a material grade, the offer will say so and you decide whether it is acceptable.' },
+  { q: 'What if no equivalent exists?', a: 'Some imported valves are special designs with no direct Indian equivalent. If we cannot find a suitable partner factory for it, we will tell you plainly instead of offering something that does not fit.' },
+  { q: 'Do I pay for this service?', a: 'No. As with every RFQ, you pay the factory rate as quoted and AbhiSource adds no markup. We are paid by the manufacturer that wins the order.' },
+  { q: 'Can I send it on WhatsApp?', a: `Yes. Send the nameplate photo and details to ${site.phone.display} on WhatsApp, or use the form on this page.` },
 ];
+
+const faq: FaqItem[] = faqText.map((f) => ({ q: f.q, a: <p>{f.a}</p> }));
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqText.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 
 export default function ReplacementPage() {
   return (
     <>
+      <Breadcrumbs trail={[['Replacement for imported valves', '/replacement']]} />
+      <JsonLd data={faqLd} />
       <PageHero
         eyebrow="Special service · Replacement"
         title={<>Indian replacement for <span className="accent">imported or obsolete valves.</span></>}

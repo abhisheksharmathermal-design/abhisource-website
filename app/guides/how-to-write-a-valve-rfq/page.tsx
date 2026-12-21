@@ -4,6 +4,7 @@ import { Download, ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { rfqTemplate } from '@/lib/site';
+import { Breadcrumbs, GuideArticle } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'How to Write a Valve RFQ · Checklist',
@@ -45,6 +46,8 @@ Delivery: Ahmedabad, Gujarat`;
 export default function HowToRfqGuide() {
   return (
     <>
+      <Breadcrumbs trail={[['Guides', '/guides'], ['How to write a valve RFQ', '/guides/how-to-write-a-valve-rfq']]} />
+      <GuideArticle headline={'How to Write a Valve RFQ · Checklist'} description={'The ten details valve manufacturers need to quote, a worked RFQ example, and common gaps that delay quotes. Free Excel RFQ template from AbhiSource.'} path="/guides/how-to-write-a-valve-rfq" />
       <PageHero
         eyebrow="Guide · Writing an RFQ"
         title={<>How to write a valve RFQ <span className="accent">that gets comparable quotes.</span></>}

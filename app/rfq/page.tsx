@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Mail, MessageCircle, Phone, Download } from 'lucide-react';
 import { RfqForm, RfqFormFromParams } from '@/components/forms/RfqForm';
 import { site, waLink, rfqTemplate } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Send a Valve RFQ · Get up to 3 Factory Quotes',
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
 export default function RfqPage() {
 
   return (
+    <>
+    <Breadcrumbs trail={[['Send RFQ', '/rfq']]} />
     <section className="hero" style={{ paddingBottom: 'var(--section)' }}>
       <div className="container split">
         <div className="split__sticky">
@@ -52,5 +55,6 @@ export default function RfqPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

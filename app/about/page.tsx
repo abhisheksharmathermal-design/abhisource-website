@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { site, waLink } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'About & Contact · Ahmedabad Sourcing Desk',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <Breadcrumbs trail={[['About & Contact', '/about']]} />
       <PageHero
         eyebrow="About & contact"
         title={<>A purchase desk for <span className="accent">valves &amp; castings.</span></>}

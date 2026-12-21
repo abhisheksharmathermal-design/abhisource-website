@@ -5,6 +5,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { SourcingPolicy } from '@/components/sections/SourcingPolicy';
 import { rfqTemplate } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Sample Quote Comparison · 3 Factory Quotes',
@@ -45,6 +46,7 @@ const rows: Row[] = [
 export default function SampleQuotePage() {
   return (
     <>
+      <Breadcrumbs trail={[['Sample quote comparison', '/sample-quote']]} />
       <PageHero
         eyebrow="Sample · Quote comparison"
         title={<>Three quotes, <span className="accent">one page.</span></>}

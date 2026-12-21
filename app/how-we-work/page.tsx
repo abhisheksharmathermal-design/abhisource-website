@@ -6,6 +6,7 @@ import { CtaBand } from '@/components/ui/CtaBand';
 import { VerifiedChecklist } from '@/components/sections/VerifiedChecklist';
 import { SourcingPolicy } from '@/components/sections/SourcingPolicy';
 import { rfqTemplate } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'How We Work · RFQ to Dispatch',
@@ -49,6 +50,7 @@ const factorySends = [
 export default function HowWeWorkPage() {
   return (
     <>
+      <Breadcrumbs trail={[['How we work', '/how-we-work']]} />
       <PageHero
         eyebrow="How we work"
         title={<>From RFQ <span className="accent">to dispatch.</span></>}

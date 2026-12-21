@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'AbhiSource',
     locale: 'en_IN',
-    url: '/',
     title: 'AbhiSource | Factory rates. Zero markup.',
     description: site.promise,
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'AbhiSource - valve and casting sourcing desk, Ahmedabad' }],
@@ -43,6 +42,15 @@ export const viewport: Viewport = { themeColor: '#06162B', width: 'device-width'
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name,
+      alternateName: ['Abhi Source', 'abhisource.in'],
+      url: `${site.url}/`,
+      inLanguage: ['en-IN', 'hi-IN', 'gu-IN'],
+      publisher: { '@id': `${site.url}/#org` },
+    },
     {
       '@type': 'Organization',
       '@id': `${site.url}/#org`,

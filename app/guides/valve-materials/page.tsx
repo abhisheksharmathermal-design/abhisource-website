@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
+import { Breadcrumbs, GuideArticle } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Valve Materials Guide · CI, DI, WCB, CF8M',
@@ -29,6 +30,8 @@ const seats = [
 export default function MaterialsGuide() {
   return (
     <>
+      <Breadcrumbs trail={[['Guides', '/guides'], ['Valve materials guide', '/guides/valve-materials']]} />
+      <GuideArticle headline={'Valve Materials Guide · CI, DI, WCB, CF8M'} description={'Plain guide to valve materials: CI, DI, WCB, LCB, CF8 and CF8M bodies, and EPDM, NBR, PTFE and metal seats. Where each is used and what to put in an RFQ.'} path="/guides/valve-materials" />
       <PageHero
         eyebrow="Guide · Valve materials"
         title={<>Valve materials, <span className="accent">in plain words.</span></>}

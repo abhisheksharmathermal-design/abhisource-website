@@ -4,6 +4,7 @@ import { ArrowUpRight, Download } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { rfqTemplate } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Valve Buyer Guides · Materials and RFQ Writing',
@@ -20,6 +21,7 @@ const guides = [
 export default function GuidesPage() {
   return (
     <>
+      <Breadcrumbs trail={[['Guides', '/guides']]} />
       <PageHero
         eyebrow="Buyer guides"
         title={<>Know what to ask for, <span className="accent">before you ask.</span></>}

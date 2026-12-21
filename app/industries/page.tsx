@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { industries } from '@/lib/industries';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Valves by Industry · Sugar, Dairy, Water',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
+      <Breadcrumbs trail={[['Industries', '/industries']]} />
       <PageHero
         eyebrow="Industries"
         title={<>Valves by <span className="accent">plant and service.</span></>}

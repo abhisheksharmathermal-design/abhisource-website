@@ -3,6 +3,7 @@ import { ClipboardList, Handshake, PhoneForwarded, Target } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { PartnerForm } from '@/components/forms/PartnerForm';
 import { VerifiedChecklist } from '@/components/sections/VerifiedChecklist';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Partner Factories · Valve Makers in India',
@@ -21,6 +22,7 @@ const benefits = [
 export default function ManufacturersPage() {
   return (
     <>
+      <Breadcrumbs trail={[['Partner factories', '/manufacturers']]} />
       <PageHero
         eyebrow="Partner factories"
         title={<>More serious RFQs. <span className="accent">No sales team needed.</span></>}

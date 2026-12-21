@@ -6,6 +6,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { industries, industryBySlug } from '@/lib/industries';
 import { rfqTemplate } from '@/lib/site';
+import { Breadcrumbs } from '@/components/seo/JsonLd';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,6 +26,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <Breadcrumbs trail={[['Industries', '/industries'], [ind.name, `/industries/${ind.slug}`]]} />
       <PageHero eyebrow={`Industries · ${ind.name}`} title={<>Valves for <span className="accent">{ind.name.toLowerCase()}.</span></>} lead={ind.intro}>
         <div className="btn-row" style={{ marginTop: 32 }}>
           <Link href={`/rfq?category=${encodeURIComponent(ind.categories[0].category)}`} className="btn">Send your RFQ <ArrowRight size={17} strokeWidth={1.5} aria-hidden /></Link>
