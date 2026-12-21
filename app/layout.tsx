@@ -35,6 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'AbhiSource | Factory rates. Zero markup.', description: site.promise, images: ['/og.png'] },
   robots: { index: true, follow: true },
+  // Bing Webmaster Tools ownership check. Keep this, or Bing un-verifies the site.
+  verification: { other: { 'msvalidate.01': '8503657179809C6BDAF654F3F2FB8BE1' } },
 };
 
 export const viewport: Viewport = { themeColor: '#06162B', width: 'device-width', initialScale: 1 };
