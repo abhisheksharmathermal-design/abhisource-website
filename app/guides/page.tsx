@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 const guides = [
   { href: '/guides/valve-materials', title: 'Valve materials, in plain words', text: 'CI, DI, WCB, LCB, CF8 and CF8M bodies; EPDM, NBR, PTFE and metal seats; where each is commonly used.' },
   { href: '/guides/how-to-write-a-valve-rfq', title: 'How to write a valve RFQ', text: 'The ten details factories need to quote, a worked example, and the gaps that slow quotes down.' },
+  { href: '/guides/butterfly-valves-water-supply', title: 'Butterfly valves for water supply', text: 'PN10 or PN16, wafer or double flanged, CI or DI body, EPDM seat, IS 13095, and an RFQ checklist.' },
 ];
 
 export default function GuidesPage() {
